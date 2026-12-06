@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100d18"><title>The Wizarding World 2.0</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;600&display=swap');
+:root{--bg:#100d18;--panel:#211a2b;--gold:#d5b36a;--pale:#f1d99c;--text:#f1e8d4;--muted:#b9adbd;--line:#55465b}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top,#443047,var(--bg) 60%);color:var(--text);font:14px Inter,sans-serif;line-height:1.6}.top{position:sticky;top:0;z-index:9;background:#100d18ed;border-bottom:1px solid #d5b36a55;backdrop-filter:blur(12px)}nav{max-width:1180px;margin:auto;padding:13px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font:600 16px Cinzel;color:var(--pale);letter-spacing:2px}.links{display:flex;gap:14px;flex-wrap:wrap}.links a{font-size:10px;color:#ddd0bd;text-decoration:none;text-transform:uppercase;letter-spacing:1px}.links a:hover{color:var(--pale)}#menu{display:none;background:none;color:white;border:1px solid var(--line);padding:7px}.hero{min-height:520px;display:grid;place-items:center;text-align:center;padding:70px 20px;background:linear-gradient(#100d1860,#100d18e8),url('https://commons.wikimedia.org/wiki/Special:FilePath/Alnwick_Castle_Exterior.JPG?width=1800') center/cover}.hero h1{font:clamp(42px,8vw,82px)/1.05 Cinzel;color:#f7e9c9;margin:20px 0;text-shadow:0 4px 25px black}.eyebrow{font:12px Cinzel;color:var(--pale);letter-spacing:4px;text-transform:uppercase}.hero p{font:italic 20px 'IM Fell English';max-width:650px;margin:0 auto 24px}.btn{background:linear-gradient(130deg,#e2c77f,#a77c3b);color:#1b1420;border:1px solid var(--pale);padding:10px 16px;font:600 11px Cinzel;letter-spacing:1px;cursor:pointer;text-decoration:none;display:inline-block}.btn.alt{background:transparent;color:var(--pale)}.section{max-width:1150px;margin:auto;padding:62px 20px}.head{text-align:center;margin-bottom:28px}.head h2{font:clamp(26px,4vw,38px) Cinzel;color:var(--pale);margin:7px}.head p,.muted{color:var(--muted)}.panel,.tile{background:linear-gradient(145deg,#2a2232,#17121e);border:1px solid #d5b36a40;padding:21px;box-shadow:0 12px 35px #0006}.panel h3,.tile h3{font:18px Cinzel;color:var(--pale);margin:0 0 10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.field{width:100%;padding:11px;background:#100d18;border:1px solid var(--line);color:white;margin:6px 0 13px}.choice{background:#17121e;color:#e8ddce;border:1px solid var(--line);padding:8px 10px;margin:4px;cursor:pointer;font-size:12px}.choice.active{background:var(--gold);color:#17121e}.result{display:none;padding:14px;background:#d5b36a18;border-left:3px solid var(--gold);margin-top:12px}.result.show{display:block}.letter{display:none;background:#ecdfc2;color:#39291c;border:8px double #8b6c42;padding:24px;font:17px 'IM Fell English';}.letter.show{display:block}.letter h3{text-align:center;font:24px Cinzel;color:#4b3022}.crest{text-align:center;font-size:38px}.castlebox{background:radial-gradient(ellipse,#44354d,#110e18);border:1px solid #ad8c55;min-height:310px;display:grid;place-items:center;perspective:800px;overflow:hidden}.castle{position:relative;width:300px;height:230px;transform-style:preserve-3d;transform:rotateY(-18deg) rotateX(7deg);transition:.2s}.wall{position:absolute;bottom:22px;left:54px;width:195px;height:90px;background:linear-gradient(90deg,#51485a,#b2a6a1,#4a4055);border:2px solid #c6b49a}.wall:after{content:"";position:absolute;left:80px;bottom:0;width:32px;height:55px;background:#17121e;border:2px solid var(--gold);border-radius:18px 18px 0 0}.tower{position:absolute;bottom:22px;width:54px;background:linear-gradient(90deg,#51485a,#b2a6a1,#4a4055);border:2px solid #c6b49a}.tower:before{content:"";position:absolute;top:-34px;left:-5px;border-left:30px solid transparent;border-right:30px solid transparent;border-bottom:36px solid #56374d}.tower:after{content:"";position:absolute;inset:12px 16px;background:repeating-linear-gradient(0deg,transparent 0 16px,#f0ca78 17px 20px)}.t1{height:155px;left:12px}.t2{height:205px;left:123px;width:62px}.t3{height:140px;right:10px}.t4{height:100px;left:70px;width:46px}.caption{font:10px Cinzel;color:var(--pale);letter-spacing:2px;position:absolute;bottom:6px}.roomgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.room{background:#17121e;color:#e9dcc9;border:1px solid var(--line);padding:9px;font-size:11px;cursor:pointer}.room.active{border-color:var(--gold);color:var(--pale)}.stage{height:170px;display:grid;place-items:center;background:radial-gradient(circle,#4a3656,#100d18);border:1px solid #84668f;position:relative;overflow:hidden}.wand{font-size:55px;filter:drop-shadow(0 0 12px #e6bd5c);transform:rotate(-35deg)}.flash{position:absolute;width:18px;height:18px;background:#fff4ad;border-radius:50%;box-shadow:0 0 30px 15px #e6bd5c;opacity:0}.flash.go{animation:flash .8s}@keyframes flash{to{opacity:0;transform:scale(12)}from{opacity:1;transform:scale(.2)}}.creature,.achievement{padding:13px;text-align:center;background:#ffffff09;border:1px solid #ffffff22}.creature .emoji{font-size:32px;filter:grayscale(1);opacity:.4}.creature.open .emoji{filter:none;opacity:1}.creature h4{font:13px Cinzel;color:var(--pale);margin:5px}.creature p{font-size:11px;color:var(--muted);margin:0}.table{width:100%;border-collapse:collapse;font-size:12px}.table td,.table th{padding:9px;text-align:left;border-bottom:1px solid #ffffff22}.table th{font:11px Cinzel;color:var(--pale)}.bar{height:8px;background:#100d18;border:1px solid var(--line)}.bar span{display:block;background:linear-gradient(90deg,#99703c,#f1d99c);height:100%;width:0}.q-history-row{display:flex;justify-content:space-between;gap:12px;padding:8px 4px;border-bottom:1px solid #ffffff20;font-size:12px}.snitcharea{height:210px;background:radial-gradient(ellipse,#5a462e,#17121e);position:relative;overflow:hidden;border:1px solid #98763d}.snitch{position:absolute;background:none;border:0;font-size:34px;filter:drop-shadow(0 0 10px #ffe18c);left:48%;top:45%}.chat{height:190px;overflow:auto;background:#100d18;border:1px solid var(--line);padding:10px;margin:10px 0}.bubble{background:#30263a;padding:8px 10px;margin:6px 0;max-width:90%;font-size:12px}.bubble.user{margin-left:auto;background:#55412c}.mail{border-bottom:1px solid #ffffff22;padding:9px}.mail b{font:12px Cinzel;color:var(--pale)}.mail p{font-size:12px;color:var(--muted);margin:3px}.toast{position:fixed;z-index:30;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--gold);color:#17121e;padding:10px 18px;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}footer{text-align:center;padding:30px;color:#a79aaa;border-top:1px solid #d5b36a44;font-size:11px}footer b{font:15px Cinzel;color:var(--pale)}
+@media(max-width:850px){#menu{display:block}.links{display:none;position:absolute;top:55px;left:0;right:0;background:#100d18;padding:18px;flex-direction:column}.links.open{display:flex}.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.two,.three{grid-template-columns:1fr}.section{padding:48px 15px}.roomgrid{grid-template-columns:repeat(2,1fr)}.hero{min-height:480px}}
+
+.character-wrap{max-width:850px;margin:auto}.warning{background:linear-gradient(135deg,#3b2024,#21151d);border:1px solid #c87962;padding:18px;text-align:center;margin-bottom:18px}.warning strong{color:#ffd19a;font:600 15px Cinzel}.quiz-progress{height:6px;background:#100d18;margin:14px 0 22px;border:1px solid var(--line)}.quiz-progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}.character-question{display:none}.character-question.active{display:block}.character-question h3{font:20px Cinzel;color:var(--pale);margin-bottom:16px}.character-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}.character-options button{background:#17121e;color:var(--text);border:1px solid var(--line);padding:13px;text-align:left;cursor:pointer}.character-options button:hover{border-color:var(--gold);background:#33263a}.character-result{display:none;text-align:center;padding:25px;background:linear-gradient(145deg,#30243a,#17121e);border:1px solid var(--gold)}.character-result.show{display:block}.character-result .sigil{font-size:55px}.character-result h3{font:28px Cinzel;color:var(--pale)}.character-result p{max-width:620px;margin:10px auto}.locked-note{color:#e5b7a0;font-size:12px;margin-top:12px}@media(max-width:650px){.character-options{grid-template-columns:1fr}}
+
+#hogwarts3d{height:520px;position:relative;overflow:hidden;border:1px solid #b99758;background:linear-gradient(#111827,#182536 55%,#172319);border-radius:3px}#hogwarts3d canvas{display:block;width:100%;height:100%;outline:none}.scene-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--pale);font:18px Cinzel}.castle-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;color:var(--pale);font:12px Cinzel}.scene-hint{font-size:11px;color:var(--muted);padding:10px 0}.game-icon{font-size:38px}.game-stage{height:76px;display:grid;place-items:center;background:radial-gradient(circle,#493b58,#100d18);border:1px solid var(--line);margin:12px 0;font:16px Cinzel;color:var(--pale);text-align:center;padding:8px}.game-stage.ready{background:#5a2028;color:#fff}.game-stage.go{background:#254c37;color:#fff}.potion-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.potion-buttons .choice{margin:0;text-align:center}.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}.memory-card{height:48px;background:#17121e;border:1px solid var(--line);color:var(--pale);font-size:21px;cursor:pointer}.memory-card.revealed,.memory-card.matched{background:#57472d;border-color:var(--gold)}.daily-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.daily-list{display:grid;gap:9px;margin:16px 0}.daily-task{display:flex;align-items:center;gap:12px;padding:12px;background:#ffffff08;border:1px solid #ffffff1c}.daily-task.done{border-color:#9bba83;background:#30432c55}.daily-task input{accent-color:#d5b36a;width:18px;height:18px}.daily-task label{flex:1}.daily-task b{color:var(--pale);font-size:12px}@media(max-width:650px){#hogwarts3d{height:390px}.daily-top{align-items:flex-start}}
+
+.real-place-intro{max-width:820px;margin:0 auto 24px;text-align:center;color:var(--muted)}
+.real-place-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.real-place{background:linear-gradient(145deg,#2a2232,#17121e);border:1px solid #d5b36a40;padding:17px;display:flex;flex-direction:column;min-height:205px}
+.real-place .place-region{font:10px Cinzel;letter-spacing:1.5px;text-transform:uppercase;color:#d5b36a}
+.real-place h3{font:17px Cinzel;color:#f1d99c;margin:8px 0}
+.real-place p{font-size:12px;color:#c5b9c9;margin:0 0 13px;flex:1}
+.real-place .place-links{display:flex;gap:12px;flex-wrap:wrap}
+.real-place a{font-size:11px;color:#f1d99c;text-decoration:underline;text-underline-offset:3px}
+.place-filter{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:18px 0 22px}
+.place-filter button{background:#17121e;color:#e9dcc9;border:1px solid var(--line);padding:8px 12px;cursor:pointer;font-size:11px}
+.place-filter button.active{background:var(--gold);color:#17121e;border-color:var(--gold)}
+.castle-disclaimer{font-size:11px;color:#b9adbd;margin-top:12px;text-align:center}
+@media(max-width:850px){.real-place-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.real-place-grid{grid-template-columns:1fr}}
+
+.real-place{padding:0;overflow:hidden}
+.real-place-photo{width:100%;height:165px;object-fit:cover;display:block;background:linear-gradient(135deg,#33283a,#17121e);border-bottom:1px solid #d5b36a55}
+.real-place-photo.missing{display:none}
+.real-place-body{padding:15px 17px 17px;display:flex;flex-direction:column;flex:1}
+.real-photo-credit{font-size:9px;color:#a99bad;margin-top:8px}
+.real-photo-credit a{color:#d5b36a}
+
+/* Version 5.0 additions */
+.v5-section{max-width:1180px;margin:0 auto;padding:68px 20px}
+.v5-panel{background:linear-gradient(145deg,#211a2b,#17121f);border:1px solid #d5b36a55;padding:22px;box-shadow:0 16px 50px #0005}
+.v5-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.v5-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.v5-input,.v5-select{background:#100d18;color:#f1e8d4;border:1px solid #65546b;padding:11px 12px;min-width:0;width:100%;font:inherit}
+.v5-field{display:grid;gap:6px;color:#d9cdbb;font-size:12px;flex:1;min-width:180px}
+.v5-label{color:#d5b36a;font:11px Cinzel;letter-spacing:1px;text-transform:uppercase}
+.v5-btn{border:1px solid #d5b36a;background:#d5b36a;color:#1b1420;padding:10px 15px;font:600 11px Cinzel;letter-spacing:1px;cursor:pointer}
+.v5-btn.alt{background:transparent;color:#f1d99c}
+.v5-btn:disabled{opacity:.45;cursor:not-allowed}
+.v5-result{margin-top:14px;padding:14px;border:1px solid #d5b36a55;background:#100d18;color:#eadfcf}
+.v5-muted{font-size:12px;color:#b9adbd}
+.v5-stat{background:#100d18;border:1px solid #55465b;padding:12px;min-width:100px}
+.v5-stat b{display:block;font:22px Cinzel;color:#f1d99c}
+.v5-stat span{font-size:10px;color:#b9adbd;text-transform:uppercase;letter-spacing:1px}
+.v5-chip{display:inline-block;border:1px solid #d5b36a66;padding:4px 8px;color:#f1d99c;font-size:10px;margin:2px}
+.v5-progress{height:8px;background:#39303e;overflow:hidden}
+.v5-progress>i{display:block;height:100%;background:linear-gradient(90deg,#9b6b32,#f1d99c);width:0}
+#firstPersonCanvas{width:100%;height:min(68vh,590px);min-height:390px;display:block;background:#090811;cursor:crosshair}
+.fp-wrap{position:relative;overflow:hidden;border:1px solid #d5b36a66;background:#090811}
+.fp-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(#08061188,#080611bb);z-index:2;text-align:center;padding:20px}
+.fp-overlay.hidden{display:none}
+.fp-card{max-width:460px;background:#17121feF;border:1px solid #d5b36a88;padding:24px}
+.fp-hud{position:absolute;left:12px;top:12px;z-index:1;background:#100d18c9;padding:9px 12px;font-size:11px;color:#f1d99c;pointer-events:none}
+.fp-interact{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:1;background:#100d18dd;border:1px solid #d5b36a;padding:9px 14px;color:#f1e8d4;font-size:12px;max-width:90%;text-align:center;pointer-events:none}
+.fp-controls{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.v5-answer{display:block;text-align:left;width:100%;margin:7px 0;padding:11px;background:#100d18;border:1px solid #55465b;color:#f1e8d4;cursor:pointer}
+.v5-answer.selected{border-color:#d5b36a;background:#34263b}
+.v5-health{height:12px;background:#4b2730;border:1px solid #78515a;overflow:hidden}
+.v5-health i{display:block;height:100%;background:#ba5360}
+.v5-pet{font-size:54px}
+.v5-task{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #55465b}
+.v5-task input{accent-color:#d5b36a;width:17px;height:17px}
+.v5-table{width:100%;border-collapse:collapse;font-size:12px}
+.v5-table th,.v5-table td{padding:9px;text-align:left;border-bottom:1px solid #55465b}
+.v5-table th{color:#d5b36a;font:11px Cinzel}
+.v5-notice{border-left:3px solid #d5b36a;padding:10px 13px;background:#100d18;color:#c9bdce;font-size:12px}
+@media(max-width:700px){.v5-grid{grid-template-columns:1fr}.v5-section{padding:48px 15px}.v5-panel{padding:15px}#firstPersonCanvas{height:62vh;min-height:360px}}
+
+
+/* Main-menu navigation and onboarding */
+.links{align-items:center}
+.links a{font-size:11px;white-space:nowrap}
+.links .v5-btn{font-size:10px;padding:8px 10px}
+.main-hub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.hub-card{min-height:132px;padding:17px;background:linear-gradient(145deg,#2a2232,#17121e);border:1px solid #d5b36a55;color:var(--text);text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .18s,border-color .18s,background .18s}
+.hub-card:hover{transform:translateY(-3px);border-color:var(--gold);background:linear-gradient(145deg,#3a2b3e,#1b1422)}
+.hub-card span{font-size:27px}.hub-card b{font:14px Cinzel;color:var(--pale)}.hub-card small{font-size:11px;color:var(--muted)}
+.hub-help{margin-top:18px;padding:16px;border:1px solid #d5b36a55;background:#100d18;color:var(--muted);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tutorial-backdrop[hidden]{display:none}
+.tutorial-backdrop{position:fixed;inset:0;z-index:100;background:#080610df;display:grid;place-items:center;padding:18px;backdrop-filter:blur(7px)}
+.tutorial-card{width:min(560px,100%);padding:28px;background:linear-gradient(145deg,#302238,#15111d);border:1px solid #d5b36a;box-shadow:0 25px 90px #000b}
+.tutorial-step{margin-top:20px;color:#d5b36a;font:11px Cinzel;letter-spacing:2px}
+.tutorial-card h2{font:clamp(23px,5vw,34px) Cinzel;color:#f1d99c;margin:10px 0}
+.tutorial-card p{color:#ddd0bd;min-height:64px}
+.tutorial-progress{height:5px;background:#55465b;margin:20px 0}
+.tutorial-progress i{display:block;height:100%;width:20%;background:#d5b36a;transition:width .2s}
+.tutorial-actions{display:flex;align-items:center;gap:10px}.tutorial-actions span{flex:1}
+@media(max-width:900px){.main-hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.links{gap:8px}}
+@media(max-width:700px){.main-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none;position:absolute;top:58px;left:10px;right:10px;padding:14px;background:#100d18;border:1px solid #55465b;max-height:75vh;overflow:auto;flex-direction:column;align-items:stretch}.links.open{display:flex}.links a{text-align:center;padding:8px}.links button{width:100%}.tutorial-card{padding:21px}.hub-card{min-height:125px;padding:13px}}
+
+.fp-touch{display:none;grid-template-columns:repeat(3,52px);gap:8px;justify-content:center;margin-top:12px}.fp-touch button{height:52px;background:#17121e;color:#f1d99c;border:1px solid #d5b36a;font-size:18px;touch-action:none;user-select:none}@media(pointer:coarse){.fp-touch{display:grid}}
+.auth-gate{position:fixed;inset:0;z-index:200;background:#080610f2;display:grid;place-items:center;padding:18px;backdrop-filter:blur(6px)}
+.auth-gate[hidden]{display:none}
+.auth-card{width:min(420px,100%);padding:26px;background:linear-gradient(145deg,#302238,#15111d);border:1px solid #d5b36a;box-shadow:0 25px 90px #000b}
+.auth-card h2{font:24px Cinzel;color:#f1d99c;margin:8px 0}
+.pw{position:relative}.pw .v5-input{padding-right:58px}.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#d5b36a;cursor:pointer;font:11px Cinzel}
+.meter{height:5px;background:#100d18;border:1px solid #55465b;margin:8px 0 4px}.meter i{display:block;height:100%;width:0;transition:.2s}
+.auth-err{color:#e5b7a0;font-size:12px;min-height:18px;margin:8px 0}
+.auth-links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.link-btn{background:none;border:0;color:#f1d99c;text-decoration:underline;cursor:pointer;padding:0;font:12px Inter,sans-serif}.link-btn:disabled{color:#7d7184;text-decoration:none;cursor:default}
+.code-in{letter-spacing:10px;font:24px Cinzel;text-align:center}
+/* Grouped main menu */
+.hub-group{margin-bottom:34px}
+.hub-group:last-of-type{margin-bottom:0}
+.hub-group-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #d5b36a33}
+.hub-group-head h3{font:17px Cinzel;color:#f1d99c;margin:0;letter-spacing:1px}
+.hub-group-head p{font-size:12px;color:var(--muted);margin:0}
+
+/* Feature sections behave like separate app pages, not one long scrolling page. */
+body.ww-hub-mode > section.ww-feature-page{display:none!important}
+body.ww-hub-mode > section.ww-feature-page.ww-active-page{display:block!important}
+.ww-page-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:12px 4%;background:#100d18;border-bottom:1px solid #b8954b66}
+.ww-page-toolbar strong{font:13px Cinzel;color:#e8cf91;letter-spacing:1px}
+.ww-page-toolbar button{cursor:pointer}
+body.ww-hub-mode > section#mainMenu{display:block}
+body.ww-hub-mode > section.hero{display:block}
+</style></head><body>
+<div id="wwAuth" class="auth-gate" hidden><div class="auth-card">
+ <div class="eyebrow">Hogwarts Registry</div>
+ <div data-view="login" hidden>
+  <h2>Log In</h2><p class="v5-muted">Welcome back, wizard.</p>
+  <input class="v5-input" id="lEmail" type="email" placeholder="Email address" autocomplete="email" style="margin-bottom:8px">
+  <div class="pw"><input class="v5-input" id="lPass" type="password" placeholder="Password" autocomplete="current-password"><button type="button" data-eye="lPass">Show</button></div>
+  <div class="auth-err" id="lErr"></div>
+  <button class="v5-btn" id="lGo" type="button" style="width:100%">Log in</button>
+  <div class="auth-links"><button type="button" class="link-btn" data-go="forgot">Forgot password?</button><button type="button" class="link-btn" data-go="signup">Create account</button></div>
+ </div>
+ <div data-view="signup" hidden>
+  <h2>Create Account</h2><p class="v5-muted">We will email you a 6-digit code to verify your address.</p>
+  <input class="v5-input" id="sEmail" type="email" placeholder="Email address" autocomplete="email" style="margin-bottom:8px">
+  <input class="v5-input" id="sName" placeholder="Character name (3-20 characters)" autocomplete="nickname" maxlength="20" style="margin-bottom:8px">
+  <div class="pw"><input class="v5-input" id="sPass" type="password" placeholder="Password (8+ characters)" autocomplete="new-password"><button type="button" data-eye="sPass">Show</button></div>
+  <div class="meter"><i id="sMeter"></i></div><small class="v5-muted" id="sHint">Use 8+ characters with a letter and a number.</small>
+  <input class="v5-input" id="sPass2" type="password" placeholder="Confirm password" autocomplete="new-password" style="margin:8px 0">
+  <label class="v5-muted" style="display:flex;gap:8px;align-items:center;font-size:12px"><input type="checkbox" id="sTerms"> I agree to the house rules of Hogwarts</label>
+  <div class="auth-err" id="sErr"></div>
+  <button class="v5-btn" id="sGo" type="button" style="width:100%">Continue</button>
+  <div class="auth-links"><button type="button" class="link-btn" data-go="login">Already have an account? Log in</button></div>
+ </div>
+ <div data-view="forgot" hidden>
+  <h2>Reset Password</h2><p class="v5-muted">Enter your email and we will send a reset code.</p>
+  <input class="v5-input" id="fEmail" type="email" placeholder="Email address" autocomplete="email">
+  <div class="auth-err" id="fErr"></div>
+  <button class="v5-btn" id="fGo" type="button" style="width:100%">Send reset code</button>
+  <div class="auth-links"><button type="button" class="link-btn" data-go="login">Back to log in</button></div>
+ </div>
+ <div data-view="code" hidden>
+  <h2>Enter Code</h2><p class="v5-muted" id="cText"></p>
+  <input class="v5-input code-in" id="cCode" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code">
+  <div class="auth-err" id="cErr"></div>
+  <button class="v5-btn" id="cGo" type="button" style="width:100%">Verify</button>
+  <div class="auth-links"><button type="button" class="link-btn" id="cBack">Back</button><button type="button" class="link-btn" id="cResend" disabled>Resend code</button></div>
+ </div>
+ <div data-view="newpass" hidden>
+  <h2>New Password</h2><p class="v5-muted">Choose a new password for your account.</p>
+  <div class="pw"><input class="v5-input" id="nPass" type="password" placeholder="New password (8+ characters)" autocomplete="new-password"><button type="button" data-eye="nPass">Show</button></div>
+  <input class="v5-input" id="nPass2" type="password" placeholder="Confirm new password" autocomplete="new-password" style="margin:8px 0">
+  <div class="auth-err" id="nErr"></div>
+  <button class="v5-btn" id="nGo" type="button" style="width:100%">Update password</button>
+ </div>
+</div></div>
+
+<header class="top"><nav>
+<div class="brand">✦ THE WIZARDING WORLD</div>
+<input id="wwSearch" class="v5-input" placeholder="Search features…" style="max-width:190px;padding:7px 9px;font-size:12px" aria-label="Search features">
+<button class="v5-btn alt" id="authOut" type="button" style="font-size:10px;padding:7px 9px">Sign out</button>
+<button class="v5-btn alt" id="wwSound" type="button" style="font-size:10px;padding:7px 9px"></button>
+<button id="menu" aria-label="Open main menu">☰</button>
+<div class="links" id="links">
+<a href="#mainMenu">Main Menu</a><a href="#firstPerson">Explore Hogwarts</a>
+<a href="#passport">Student Life</a><a href="#classes">Lessons</a>
+<a href="#games">Games</a><a href="#realPlaces">Real Locations</a>
+<button class="v5-btn alt" id="openTutorial" type="button">✦ Tutorial / Help</button>
+</div></nav></header>
+<section class="hero"><div><div class="eyebrow">Hogwarts School of Witchcraft and Wizardry</div><h1>Your Story<br>Begins Here</h1><p>“It is our choices that show what we truly are, far more than our abilities.”</p><a class="btn" href="#letter">Receive Your Letter</a> <a class="btn alt" href="#firstPerson">Explore Hogwarts</a></div></section>
+<section class="v5-section" id="mainMenu">
+ <div class="head"><div class="eyebrow">Your magical home</div><h2>Main Menu</h2>
+ <p>Choose where your Hogwarts story goes next. Every activity has its own space.</p></div>
+ <div class="hub-group"><div class="hub-group-head"><h3>Begin Your Journey</h3><p>Receive your letter and discover your path</p></div>
+ <div class="main-hub-grid">
+  <a class="hub-card" href="#letter"><span>✉️</span><b>Acceptance Letter</b><small>Receive your Hogwarts letter</small></a>
+  <a class="hub-card" href="#platform9"><span>🚂</span><b>Platform 9¾ Gateway</b><small>Board the Hogwarts Express</small></a>
+  <a class="hub-card" href="#wand"><span>🪄</span><b>Wand Ceremony</b><small>Let your wand choose you</small></a>
+  <a class="hub-card" href="#character"><span>🪞</span><b>Character Quiz</b><small>Discover your character match</small></a>
+  <a class="hub-card" href="#patronus"><span>✨</span><b>Patronus Discovery</b><small>Find your magical guardian</small></a>
+ </div></div>
+<div class="hub-group"><div class="hub-group-head"><h3>Student Life</h3><p>Your daily life at Hogwarts</p></div>
+ <div class="main-hub-grid">
+  <a class="hub-card" href="#passport"><span>🎓</span><b>Student Passport</b><small>Your name, house and school year</small></a>
+  <a class="hub-card" href="#dailyTasks"><span>🗓️</span><b>Daily Tasks</b><small>Complete today's assignments</small></a>
+  <a class="hub-card" href="#owl"><span>📨</span><b>Owl Post</b><small>Read messages and set reminders</small></a>
+  <a class="hub-card" href="#pets"><span>🦉</span><b>Magical Companions</b><small>Adopt and care for a pet</small></a>
+  <a class="hub-card" href="#diagon"><span>🛍️</span><b>Diagon Alley Shop</b><small>Spend points on supplies</small></a>
+  <a class="hub-card" href="#hogsmeade"><span>🍺</span><b>Hogsmeade Visits</b><small>Visit the village shops</small></a>
+ </div></div>
+<div class="hub-group"><div class="hub-group-head"><h3>Lessons</h3><p>Learn spells, potions and herbology</p></div>
+ <div class="main-hub-grid">
+  <a class="hub-card" href="#classes"><span>📚</span><b>Classes & Quizzes</b><small>Attend lessons and test knowledge</small></a>
+  <a class="hub-card" href="#spells"><span>🔮</span><b>Spell Simulator</b><small>Practise your incantations</small></a>
+  <a class="hub-card" href="#potions"><span>⚗️</span><b>Potions Lab</b><small>Brew in the correct order</small></a>
+  <a class="hub-card" href="#herbology"><span>🌱</span><b>Herbology Garden</b><small>Plant, water and harvest</small></a>
+  <a class="hub-card" href="#triwizard"><span>🔥</span><b>Triwizard Tournament</b><small>Three tasks, one champion</small></a>
+ </div></div>
+<div class="hub-group"><div class="hub-group-head"><h3>Games &amp; Adventure</h3><p>Play, duel and venture into danger</p></div>
+ <div class="main-hub-grid">
+  <a class="hub-card" href="#games"><span>🎮</span><b>Magical Arcade</b><small>Play reflex, potion and rune games</small></a>
+  <a class="hub-card" href="#quidditch"><span>🏅</span><b>Quidditch</b><small>Catch the Golden Snitch</small></a>
+  <a class="hub-card" href="#duel"><span>⚡</span><b>Wizard Duels</b><small>Challenge a fellow student</small></a>
+  <a class="hub-card" href="#frogs"><span>🐸</span><b>Chocolate Frog Cards</b><small>Collect wizard and witch cards</small></a>
+  <a class="hub-card" href="#forest"><span>🌲</span><b>Forbidden Forest</b><small>Face a creature in the night</small></a>
+ </div></div>
+<div class="hub-group"><div class="hub-group-head"><h3>Explore the World</h3><p>Wander the castle and the wider magical world</p></div>
+ <div class="main-hub-grid">
+  <a class="hub-card" href="#firstPerson"><span>🏰</span><b>Explore Hogwarts</b><small>Walk the halls in first-person 3D</small></a>
+  <a class="hub-card" href="#realPlaces"><span>🌍</span><b>Real Filming Locations</b><small>Explore places from the films</small></a>
+  <a class="hub-card" href="#creatures"><span>🐉</span><b>Magical Creatures</b><small>Discover the creature collection</small></a>
+  <a class="hub-card" href="#ambience"><span>🌙</span><b>World Atmosphere</b><small>Set the time, weather and ambience</small></a>
+  <a class="hub-card" href="#professor"><span>🧙</span><b>Ask a Professor</b><small>Get help from the offline guide</small></a>
+  <a class="hub-card" href="#marauder"><span>🗺️</span><b>Marauder's Map</b><small>See which rooms are open</small></a>
+ </div></div>
+<div class="hub-group"><div class="hub-group-head"><h3>Houses &amp; Progress</h3><p>Earn points for your house and track your achievements</p></div>
+ <div class="main-hub-grid">
+  <a class="hub-card" href="#quests"><span>📜</span><b>Story Missions</b><small>Complete quests and earn points</small></a>
+  <a class="hub-card" href="#multiplayer"><span>🏆</span><b>House Cup Hall</b><small>Challenge rival houses and view standings</small></a>
+  <a class="hub-card" href="#cup"><span>📊</span><b>House Leaderboard</b><small>Check your saved house points</small></a>
+  <a class="hub-card" href="#achievements"><span>🏵️</span><b>Achievements</b><small>Review your magical progress</small></a>
+  <a class="hub-card" href="#resort"><span>🎩</span><b>Sorting Hat Re-Sort</b><small>Try a new house once a day</small></a>
+  <a class="hub-card" href="#saves"><span>💾</span><b>Save & Reset</b><small>Export, import or reset progress</small></a>
+ </div></div>
+ <div class="hub-help"><b>New here?</b> Start the guided tour, or open it any time from <b>Tutorial / Help</b> in the top menu.
+ <button class="v5-btn alt" id="hubTutorial" type="button">Start the tutorial</button></div>
+</section>
+
+
+
+<section class="section" id="character"><div class="head"><div class="eyebrow">The Mirror of Erised awaits</div><h2>Discover Your Harry Potter Character</h2><p>Answer honestly. The Sorting Magic sees beyond the answers you wish you had chosen.</p></div><div class="character-wrap"><div class="warning"><strong>⚠️ IMPORTANT: READ BEFORE YOU BEGIN</strong><p>Your answers will determine which Harry Potter character matches your personality. Once your character is revealed, <b>you cannot retake the quiz or change your result</b> on this browser. Choose carefully. Your destiny is sealed!</p></div><div class="panel" id="characterQuiz"><div class="muted" id="characterStep">Question 1 of 6</div><div class="quiz-progress"><span id="characterProgress"></span></div><div id="characterQuestions"></div><div class="muted" style="margin-top:15px;font-size:11px">There are no right or wrong answers. Pick the option that genuinely sounds like you.</div></div><div class="character-result" id="characterResult"><div class="eyebrow">The magic has spoken</div><div class="sigil" id="characterEmoji"></div><h3 id="characterName"></h3><p id="characterDescription"></p><p><b>Your character match is permanent on this browser.</b></p><div class="locked-note">🔒 Quiz completed. The character cannot be changed or reassigned.</div></div></div></section>
+<section class="section" id="letter"><div class="head"><div class="eyebrow">An owl has found you</div><h2>Hogwarts Acceptance Letter</h2><p>Generate a personalized letter to begin your magical journey.</p></div><div class="two"><div class="panel"><h3>Student details</h3><label>Your name</label><input class="field" id="letterName" placeholder="Your full name"><label>Your town or city</label><input class="field" id="letterTown" placeholder="Your town"><button class="btn" id="makeLetter">Seal My Letter ✉</button></div><div class="letter" id="letterPaper"><div class="crest">🦉</div><h3>HOGWARTS</h3><p style="text-align:center">School of Witchcraft and Wizardry</p><p>Dear <b id="letterTo">Student</b>,</p><p>We are pleased to inform you that you have been accepted at Hogwarts School of Witchcraft and Wizardry. Your place at the school awaits.</p><p>The new term begins on the first of September. Please bring your books, robes and wand. A journey of extraordinary discoveries is ahead.</p><p>Yours sincerely,<br><b>Deputy Headmistress</b></p><div class="crest">✦</div><button class="btn" onclick="window.print()">Print Letter</button></div></div></section>
+
+<section class="section" id="wand"><div class="head"><div class="eyebrow">The wand chooses the wizard</div><h2>Wand Selection Ceremony</h2><p>Discover a fictional wand combination made just for your student profile.</p></div><div class="panel" style="text-align:center"><div style="font-size:55px">🪄</div><button class="btn" id="wandBtn">Let the Wand Choose</button><div class="result" id="wandResult"></div></div></section>
+
+
+<section class="v5-section" id="passport">
+ <div class="head"><div class="eyebrow">Your place in the wizarding world</div><h2>Hogwarts Student Passport</h2><p>Your personal student record. Save your identity, house and school year on this browser.</p></div>
+ <div class="v5-panel">
+  <div class="v5-grid">
+   <label class="v5-field"><span class="v5-label">Student name</span><input class="v5-input" id="passportName" maxlength="32" placeholder="Your wizarding name"></label>
+   <label class="v5-field"><span class="v5-label">Hogwarts house</span><select class="v5-select" id="passportHouse"><option>Gryffindor</option><option>Hufflepuff</option><option>Ravenclaw</option><option>Slytherin</option></select></label>
+   <label class="v5-field"><span class="v5-label">School year</span><select class="v5-select" id="passportYear"><option>First Year</option><option>Second Year</option><option>Third Year</option><option>Fourth Year</option><option>Fifth Year</option><option>Sixth Year</option><option>Seventh Year</option></select></label>
+   <label class="v5-field"><span class="v5-label">Student title</span><input class="v5-input" id="passportTitle" placeholder="e.g. Seeker, Prefect, Spellcaster" maxlength="32"></label>
+  </div>
+  <div class="v5-row" style="margin-top:15px"><button class="v5-btn" id="savePassport">Save student passport</button><button class="v5-btn alt" id="printPassport">Print passport</button></div>
+  <div class="v5-result" id="passportCard"><b>HOGWARTS SCHOOL OF WITCHCRAFT AND WIZARDRY</b><p class="v5-muted">Your student details will appear here after you save your passport.</p></div>
+ </div>
+</section>
+
+<section class="v5-section" id="patronus">
+ <div class="head"><div class="eyebrow">A light in the darkness</div><h2>Patronus Discovery</h2><p>Answer four questions. Your choices reveal the guardian that best represents your instincts.</p></div>
+ <div class="v5-panel" id="patronusPanel">
+  <div id="patronusQuiz"></div>
+  <div class="v5-row"><button class="v5-btn" id="patronusSubmit">Discover my Patronus</button><button class="v5-btn alt" id="patronusReset">Retake quiz</button></div>
+  <div class="v5-result" id="patronusResult">Your Patronus has not yet been revealed.</div>
+ </div>
+</section>
+
+<section class="v5-section" id="firstPerson">
+ <div class="head"><div class="eyebrow">Step beyond the portrait</div><h2>Walk Through Hogwarts</h2><p>A first-person, explorable 3D castle environment. Walk through connected halls, enter themed rooms and interact with magical objects.</p></div>
+ <div class="v5-panel">
+  <div class="fp-controls">
+   <button class="v5-btn" id="fpStart">Enter Hogwarts</button>
+   <button class="v5-btn alt" id="fpExit">Release mouse</button>
+   <button class="v5-btn alt" id="fpRecenter">Recenter</button>
+   <label class="v5-muted" style="display:flex;align-items:center;gap:6px">Look speed <input type="range" id="fpSens" min="0.4" max="2.5" step="0.1" value="1" style="width:110px"></label>
+   <label class="v5-muted" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="fpInvert"> Invert Y</label>
+   <span class="v5-chip">WASD move</span><span class="v5-chip">Mouse look</span><span class="v5-chip">E interact</span><span class="v5-chip">Shift run</span>
+  </div>
+  <div class="fp-wrap">
+   <canvas id="firstPersonCanvas" aria-label="First-person Hogwarts 3D exploration"></canvas>
+   <div class="fp-hud" id="fpHud">HOGWARTS · GRAND HALL · Day</div>
+   <div class="fp-overlay" id="fpOverlay"><div class="fp-card"><div style="font:12px Cinzel;color:#d5b36a;letter-spacing:2px">THE CASTLE AWAITS</div><h3 style="font:24px Cinzel;color:#f1d99c">Enter Hogwarts</h3><p class="v5-muted">Click inside the scene to capture your mouse, or drag to look around. Use WASD to walk, move to look, and press E near a glowing object. On touch screens, use the pad below the scene.</p><button class="v5-btn" id="fpOverlayStart">Begin exploration</button></div></div>
+   <div class="fp-interact" id="fpInteract">Walk towards a glowing marker to discover the castle.</div>
+  </div>
+  <div class="fp-touch" id="fpTouch"><button data-k="">&nbsp;</button><button data-k="KeyW">▲</button><button data-k="KeyE">E</button><button data-k="KeyA">◀</button><button data-k="KeyS">▼</button><button data-k="KeyD">▶</button></div>
+  <p class="v5-muted">This is an original real-time 3D environment made from procedural geometry. It is designed to be walked through, rather than a static castle picture. Three.js loads from a CDN, so an internet connection is required.</p>
+ </div>
+</section>
+
+<section class="v5-section" id="duel">
+ <div class="head"><div class="eyebrow">Defence against the dark arts</div><h2>Wizard Duel Arena</h2><p>Choose your spell, outthink your opponent and earn house points.</p></div>
+ <div class="v5-panel">
+  <div class="v5-grid">
+   <div><div class="v5-label">You</div><h3 id="duelPlayerName">Hogwarts Student</h3><div class="v5-health"><i id="playerHealth" style="width:100%"></i></div><p class="v5-muted" id="playerHealthText">100 / 100 health</p></div>
+   <div><div class="v5-label">Opponent</div><h3 id="duelOpponentName">Slytherin Challenger</h3><div class="v5-health"><i id="opponentHealth" style="width:100%"></i></div><p class="v5-muted" id="opponentHealthText">100 / 100 health</p></div>
+  </div>
+  <div class="v5-row" style="margin:12px 0"><label class="v5-field"><span class="v5-label">Choose your spell</span><select id="duelSpell" class="v5-select"><option value="stupefy">Stupefy · balanced attack</option><option value="expelliarmus">Expelliarmus · disarm</option><option value="protego">Protego · defensive shield</option><option value="incendio">Incendio · strong attack</option></select></label><button class="v5-btn" id="duelCast">Cast spell</button><button class="v5-btn alt" id="duelNew">New duel</button></div>
+  <div class="v5-result" id="duelLog">Your opponent is waiting. Begin a new duel to start.</div>
+ </div>
+</section>
+
+<section class="v5-section" id="quests">
+ <div class="head"><div class="eyebrow">Your first year begins</div><h2>Story Missions & Quests</h2><p>Complete original magical missions, uncover secrets and earn house points.</p></div>
+ <div class="v5-panel">
+  <div class="v5-row"><div class="v5-stat"><b id="questDone">0/5</b><span>Missions complete</span></div><div class="v5-stat"><b id="questPoints">0</b><span>Quest points</span></div></div>
+  <div class="v5-progress" style="margin:15px 0"><i id="questBar"></i></div>
+  <div id="questList"></div>
+  <p class="v5-muted">Missions are saved locally. Each mission can be claimed once per browser profile.</p>
+ </div>
+</section>
+
+<section class="v5-section" id="pets">
+ <div class="head"><div class="eyebrow">A magical companion</div><h2>Owl & Magical Pet Sanctuary</h2><p>Choose a companion, give it a name and build a bond through daily care.</p></div>
+ <div class="v5-panel">
+  <div class="v5-grid">
+   <label class="v5-field"><span class="v5-label">Choose your companion</span><select class="v5-select" id="petType"><option value="🦉|Owl">Snowy Owl</option><option value="🐈‍⬛|Cat">Black Cat</option><option value="🐸|Toad">Toad</option><option value="🦅|Hippogriff">Hippogriff</option><option value="🌿|Bowtruckle">Bowtruckle</option></select></label>
+   <label class="v5-field"><span class="v5-label">Companion name</span><input class="v5-input" id="petName" maxlength="24" placeholder="Name your companion"></label>
+  </div>
+  <div class="v5-row" style="margin:13px 0"><button class="v5-btn" id="adoptPet">Adopt companion</button><button class="v5-btn alt" id="feedPet">Give a treat</button></div>
+  <div class="v5-result" id="petCard"><span class="v5-pet">🦉</span><h3>No companion adopted yet</h3><p class="v5-muted">Choose a magical friend to begin.</p></div>
+ </div>
+</section>
+
+<section class="v5-section" id="ambience">
+ <div class="head"><div class="eyebrow">The castle changes with time</div><h2>Living Hogwarts: Time & Weather</h2><p>Set the atmosphere of your exploration. These settings also change the lighting in the 3D castle.</p></div>
+ <div class="v5-panel">
+  <div class="v5-grid">
+   <label class="v5-field"><span class="v5-label">Time of day</span><select class="v5-select" id="worldTime"><option value="day">Bright afternoon</option><option value="sunset">Golden sunset</option><option value="night">Moonlit night</option></select></label>
+   <label class="v5-field"><span class="v5-label">Weather</span><select class="v5-select" id="worldWeather"><option value="clear">Clear skies</option><option value="rain">Rainstorm</option><option value="snow">Snowfall</option><option value="fog">Misty fog</option></select></label>
+  </div>
+  <div class="v5-row" style="margin-top:14px"><button class="v5-btn" id="applyAmbience">Apply atmosphere</button><button class="v5-btn alt" id="ambienceSound">Enable ambience sound</button><span class="v5-chip" id="ambienceStatus">Sound off</span></div>
+  <p class="v5-muted">Sound is generated locally by your browser after you enable it. No audio files are downloaded.</p>
+ </div>
+</section>
+
+<section class="v5-section" id="multiplayer">
+ <div class="head"><div class="eyebrow">The four houses compete</div><h2>House Cup: Challenge Hall</h2><p>Challenge a rival house, add points to your local cup and track your personal hall of fame.</p></div>
+ <div class="v5-panel">
+  <div class="v5-notice"><b>About multiplayer:</b> This single-file version includes a playable rival-house challenge and a browser-local leaderboard. Genuine live multiplayer across different people/devices requires an online server or database; a standalone HTML file cannot provide shared live accounts by itself.</div>
+  <div class="v5-row" style="margin:15px 0"><label class="v5-field"><span class="v5-label">Challenge a house</span><select id="rivalHouse" class="v5-select"><option>Gryffindor</option><option>Slytherin</option><option>Ravenclaw</option><option>Hufflepuff</option></select></label><button class="v5-btn" id="houseChallenge">Start house challenge</button></div>
+  <div class="v5-result" id="houseChallengeResult">Your house is ready for a friendly challenge.</div>
+  <h3 style="font:16px Cinzel;color:#f1d99c;margin-top:20px">Local House Cup Standings</h3>
+  <table class="v5-table"><thead><tr><th>House</th><th>Challenge points</th></tr></thead><tbody id="liveHouseBoard"></tbody></table>
+  <p class="v5-muted">Standings are stored in this browser only. No fake global/live ranking is shown.</p>
+ </div>
+</section>
+
+<section class="section" id="castle" style="display:none" aria-hidden="true"><div id="castleMode"></div><button id="castleBack"></button><button id="castleReset"></button><div id="hogwarts3d"></div><div id="rooms"></div><div id="roomInfo"></div></section>
+
+<section class="section" id="spells"><div class="head"><div class="eyebrow">Practice your incantations</div><h2>Spell Casting Simulator</h2><p>Choose an incantation and cast it. Every successful cast earns house points.</p></div><div class="two"><div class="panel"><h3>Spellbook</h3><select class="field" id="spellSelect"><option value="Lumos">Lumos · Wand light</option><option value="Nox">Nox · Extinguish light</option><option value="Wingardium Leviosa">Wingardium Leviosa · Levitation</option><option value="Expelliarmus">Expelliarmus · Disarming</option><option value="Accio">Accio · Summoning</option><option value="Protego">Protego · Shield</option><option value="Reparo">Reparo · Repair</option><option value="Expecto Patronum">Expecto Patronum · Patronus</option></select><button class="btn" id="castBtn">Cast Spell ✨</button></div><div class="panel"><div class="stage"><div class="wand">🪄</div><div class="flash" id="flash"></div></div><div class="spell-output" id="spellOutput">Your wand is ready.</div><p class="muted">Practice makes a better wizard. Try every spell in the book.</p></div></div></section>
+
+<section class="section" id="classes"><div class="head"><div class="eyebrow">Lessons begin</div><h2>Hogwarts Classes & Quizzes</h2><p>Take a short classroom quiz. Correct answers earn house points.</p></div><div class="panel"><div class="tag">Charms · Beginner quiz</div><h3 style="margin-top:12px">Which spell creates light at the tip of your wand?</h3><div id="quizChoices"><button class="choice" data-answer="wrong">Nox</button><button class="choice" data-answer="right">Lumos</button><button class="choice" data-answer="wrong">Reparo</button><button class="choice" data-answer="wrong">Accio</button></div><div class="result" id="quizResult"></div></div></section>
+
+
+<section class="section" id="realPlaces">
+  <div class="head">
+    <div class="eyebrow">Beyond the moving staircase</div>
+    <h2>Real Harry Potter Filming Locations</h2>
+    <p>Visit the real castles, cathedrals, colleges, streets and landscapes that helped bring the films to life.</p>
+  </div>
+  <p class="real-place-intro">There is no single real Hogwarts. The films combined real buildings and landscapes with studio sets, miniatures and visual effects. Explore these major public filming locations and open their map directions. Selected cards now include real photographs hosted by Wikimedia Commons, with photo-source links.</p>
+  <div class="place-filter" id="placeFilters">
+    <button class="active" data-region="all">All locations</button>
+    <button data-region="England">England</button>
+    <button data-region="Scotland">Scotland</button>
+    <button data-region="Wales">Wales</button>
+    <button data-region="London">London</button>
+  </div>
+  <div class="real-place-grid" id="realPlaceGrid"></div>
+  <p class="castle-disclaimer">Filming use varies by location. Some places are working religious, educational or heritage sites; check visitor access and opening arrangements before travelling.</p>
+</section>
+
+<section class="section" id="games"><div class="head"><div class="eyebrow">Play your way to wizarding glory</div><h2>Magical Games Arcade</h2><p>Three quick challenges. Earn house points and build your wizarding record.</p></div><div class="three"><div class="panel game-card"><div class="game-icon">⚡</div><h3>Spell Reflex</h3><p class="muted">Wait for the magic signal, then cast as quickly as you can.</p><div class="game-stage" id="reflexStage">Press start when ready</div><button class="btn" id="reflexStart">Start challenge</button><p class="muted" id="reflexResult">Your reaction time will appear here.</p></div><div class="panel game-card"><div class="game-icon">🧪</div><h3>Potions Master</h3><p class="muted">Repeat the ingredient sequence in the correct order.</p><div class="game-stage potion-sequence" id="potionSequence">🫙 ?</div><div class="potion-buttons"><button class="choice" data-potion="🪶">🪶 Feather</button><button class="choice" data-potion="🍄">🍄 Mushroom</button><button class="choice" data-potion="🌿">🌿 Herb</button><button class="choice" data-potion="💎">💎 Crystal</button></div><button class="btn" id="potionStart">Start brewing</button><p class="muted" id="potionResult">Memorise the sequence and repeat it.</p></div><div class="panel game-card"><div class="game-icon">🧠</div><h3>Runes Memory</h3><p class="muted">Find matching magical symbols. Complete all pairs to win.</p><div class="memory-grid" id="memoryGrid"></div><button class="btn" id="memoryStart">New memory game</button><p class="muted" id="memoryResult">Match all 4 pairs.</p></div></div></section>
+<section class="section" id="dailyTasks"><div class="head"><div class="eyebrow">A fresh page every day</div><h2>Daily Hogwarts Tasks</h2><p>Tasks refresh by calendar date. Complete them to earn points. Your progress stays in this browser.</p></div><div class="panel"><div class="daily-top"><div><div class="eyebrow">Today's assignment</div><h3 id="dailyDate">Today's tasks</h3></div><div class="score" id="dailyProgress">0 / 4</div></div><div id="dailyTaskList" class="daily-list"></div><p class="muted" id="dailyStatus">Complete each task to collect your daily reward.</p></div></section>
+
+<section class="section" id="cup"><div class="head"><div class="eyebrow">Earn glory for your house</div><h2>House Cup & Leaderboard</h2><p>Your quiz and spell points are added to your selected house. The other scores are fictional sample scores.</p></div><div class="two"><div class="panel"><h3>Your house</h3><select class="field" id="houseSelect"><option value="Gryffindor">🦁 Gryffindor</option><option value="Slytherin">🐍 Slytherin</option><option value="Ravenclaw">🦅 Ravenclaw</option><option value="Hufflepuff">🦡 Hufflepuff</option></select><div class="score" id="myPoints">0 points</div><p class="muted">Your earned points</p><button class="btn alt" id="dailyBtn">Claim daily challenge +10</button></div><div class="panel"><h3>House leaderboard</h3><table class="table"><thead><tr><th>House</th><th>Points</th></tr></thead><tbody id="leaderboard"></tbody></table><p class="muted">Sample rival scores are local demo values, not live players.</p></div></div></section>
+
+<section class="section" id="creatures"><div class="head"><div class="eyebrow">Care for magical beings</div><h2>Magical Creatures Collection</h2><p>Discover creatures by completing lessons and magical challenges.</p></div><div class="four" id="creatureGrid"></div></section>
+
+<section class="section" id="quidditch"><div class="head"><div class="eyebrow">Take to the skies</div><h2>Quidditch Mini-Game</h2><p>Catch the Golden Snitch before the 20-second match ends. Every catch earns 10 house points.</p></div><div class="panel"><div class="four"><div><div class="score" id="qScore">0 catches</div><p class="muted">Current match</p></div><div><div class="score" id="qBest">0 catches</div><p class="muted">All-time best</p></div><div><div class="score" id="qLast">—</div><p class="muted">Last match</p></div><div><p class="muted" id="qTimer">Time: 20 seconds</p><button class="btn" id="startQ">Start Match</button></div></div><p class="muted">Click the moving Snitch as many times as possible. Your match count resets when time runs out; the result is saved in your history.</p><div class="snitcharea" id="snitchArea"><button class="snitch" id="snitch" aria-label="Catch the Golden Snitch">🟡</button></div><h3 style="margin-top:18px">Match History</h3><div id="qHistory" class="muted">No matches played yet.</div></div></section>
+
+<section class="section" id="owl"><div class="head"><div class="eyebrow">A letter has arrived</div><h2>Owl Post & Notifications</h2><p>Messages from the Hogwarts staff and reminders from your magical day.</p></div><div class="two"><div class="panel"><div class="crest">🦉</div><h3>Owl Post Inbox</h3><div id="inbox"><div class="mail"><b>Professor McGonagall</b><p>Welcome to Hogwarts. Your first lesson awaits.</p></div><div class="mail"><b>Madam Hooch</b><p>Quidditch practice is open. Keep an eye on the Snitch!</p></div><div class="mail"><b>The Headmaster</b><p>Remember: curiosity is a powerful kind of magic.</p></div></div></div><div class="panel"><h3>Send yourself a reminder</h3><label>Reminder message</label><input class="field" id="reminderText" placeholder="e.g. Revise charms before dinner"><button class="btn" id="addReminder">Add to Owl Post</button><p class="muted">Reminders are stored in this browser's local storage.</p></div></div></section>
+
+<section class="section" id="professor"><div class="head"><div class="eyebrow">A little help from the staff room</div><h2>Ask the Hogwarts Professor</h2><p>Ask about spells, classes, houses or magical creatures.</p></div><div class="panel"><div class="chat" id="chat"><div class="bubble">Professor: Welcome, young wizard. Ask me about spells, Hogwarts houses, classes or magical creatures.</div></div><div class="two" style="grid-template-columns:1fr auto;gap:8px"><input class="field" id="askInput" placeholder="Ask your professor a question…" style="margin:0"><button class="btn" id="askBtn">Ask</button></div><p class="muted">This is an offline, rule-based demo professor. It does not connect to an AI service or send your messages anywhere.</p></div></section>
+
+<section class="section" id="achievements"><div class="head"><div class="eyebrow">Your magical progress</div><h2>Achievements & Daily Challenges</h2><p>Collect achievements as you explore the site.</p></div><div class="three" id="achievementsGrid"></div></section>
+</main>
+<footer><b>✦ THE WIZARDING WORLD 5.0 ✦</b><p>Unofficial fan-made experience for entertainment and learning.</p><p>Not affiliated with or endorsed by Warner Bros. or the Harry Potter franchise rights holders. All related names and fictional elements belong to their respective owners.</p><p>Progress is stored locally in your browser. External fonts and the hero background require an internet connection.</p></footer><div class="toast" id="toast"></div>
+<div class="tutorial-backdrop" id="tutorialModal" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" hidden>
+ <div class="tutorial-card">
+  <div class="eyebrow">A quick guide to your first visit</div>
+  <div class="tutorial-step" id="tutorialStepLabel">WELCOME · 1 OF 5</div>
+  <h2 id="tutorialTitle">Welcome to the Wizarding World</h2>
+  <p id="tutorialText">This is your magical home. Use the Main Menu to open each activity separately. Your progress is saved in this browser.</p>
+  <div class="tutorial-progress"><i id="tutorialProgressBar"></i></div>
+  <div class="tutorial-actions">
+   <button class="v5-btn alt" id="tutorialSkip">Skip tutorial</button>
+   <span></span><button class="v5-btn" id="tutorialNext">Next →</button>
+  </div>
+ </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const state=JSON.parse(localStorage.getItem('ww2')||'{}');state.points=state.points||0;state.house=state.house||'Gryffindor';state.catches=state.catches||0;state.quiz=!!state.quiz;state.spells=state.spells||0;state.daily=!!state.daily;state.dailyTaskDate=state.dailyTaskDate||'';state.dailyTasks=state.dailyTasks||[];state.gameWins=state.gameWins||{};state.creatures=state.creatures||[];state.reminders=state.reminders||[];
+function save(){localStorage.setItem('ww2',JSON.stringify(state));render()}
+function toast(s){let t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+$('#menu').onclick=()=>$('#links').classList.toggle('open');$$('.links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+$('#makeLetter').onclick=()=>{let n=$('#letterName').value.trim(),town=$('#letterTown').value.trim();if(!n){toast('The owl needs your name first.');return}$('#letterTo').textContent=n;$('#letterPaper').classList.add('show');$('#letterPaper').scrollIntoView({behavior:'smooth',block:'nearest'});unlock('letter')};
+const woods=['Holly','Rowan','Willow','Yew','Ash','Cedar','Maple','Blackthorn'],cores=['Phoenix feather','Dragon heartstring','Unicorn hair'],flex=['Supple','Firm','Whippy','Unyielding'],lengths=['9¼ inches','10½ inches','11 inches','12¾ inches','13½ inches'];
+$('#wandBtn').onclick=()=>{$('#wandResult').innerHTML=`<h3>✨ Your wand has chosen you</h3><p><b>${pick(woods)}</b> wood · <b>${pick(cores)}</b> core · <b>${pick(lengths)}</b> · ${pick(flex)}</p><p>Every wand is unique. Your journey with it starts now.</p>`;$('#wandResult').classList.add('show');unlock('wand')};
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+// The 3D castle scene is initialized in the Three.js module below.
+const effects={'Lumos':'A bright light blooms at your wand tip.','Nox':'The light fades into darkness.','Wingardium Leviosa':'A feather floats gently into the air.','Expelliarmus':'A flash of red light disarms the imaginary opponent.','Accio':'Your notebook flies neatly into your hand.','Protego':'A shimmering shield surrounds you.','Reparo':'The broken quill clicks back together.','Expecto Patronum':'A silver glow bursts into the room.'};
+$('#castBtn').onclick=()=>{let s=$('#spellSelect').value;$('#spellOutput').textContent=effects[s];$('#flash').classList.remove('go');void $('#flash').offsetWidth;$('#flash').classList.add('go');state.spells++;state.points+=5;unlock('spell');save();toast('+5 house points')};
+$('#quizChoices').onclick=e=>{let b=e.target.closest('button');if(!b)return;if(state.quiz){toast('You have already completed this lesson.');return}if(b.dataset.answer==='right'){state.quiz=true;state.points+=15;$('#quizResult').textContent='Correct! Lumos creates light at the tip of your wand. +15 house points.';unlock('quiz');save()}else{$('#quizResult').textContent='Not quite. Try again. Remember: Lumos lights the way.'}$('#quizResult').classList.add('show')};
+$('#houseSelect').value=state.house;$('#houseSelect').onchange=e=>{state.house=e.target.value;save()};
+$('#dailyBtn').onclick=()=>{const today=new Date().toISOString().slice(0,10);if(state.dailyClaimDate===today){toast('Daily bonus already claimed today.');return}state.dailyClaimDate=today;state.points+=10;unlock('daily');save();toast('Daily bonus claimed! +10 points')};
+const rival={Gryffindor:135,Slytherin:120,Ravenclaw:110,Hufflepuff:100};
+function render(){ $('#myPoints').textContent=state.points+' points';$('#houseSelect').value=state.house;let rows=Object.entries(rival).map(([h,p])=>[h,p+(h===state.house?state.points:0)]).sort((a,b)=>b[1]-a[1]);$('#leaderboard').innerHTML=rows.map(([h,p])=>`<tr><td>${({Gryffindor:'🦁',Slytherin:'🐍',Ravenclaw:'🦅',Hufflepuff:'🦡'})[h]} ${h}</td><td>${p}</td></tr>`).join('');renderCreatures();renderAchievements();$('#inbox').innerHTML=['Welcome to Hogwarts. Your first lesson awaits.','Quidditch practice is open. Keep an eye on the Snitch!','Remember: curiosity is a powerful kind of magic.',...state.reminders].map((m,i)=>`<div class="mail"><b>${i<3?['Professor McGonagall','Madam Hooch','The Headmaster'][i]:'Your reminder'}</b><p>${m}</p></div>`).join('')}
+function unlock(k){if(!state.creatures.includes(k))state.creatures.push(k);render()}
+window.WWAPI={unlock,toast};
+const creatures=[['Hippogriff','🦅','Proud, intelligent and respectful.','castle'],['Niffler','🐾','A treasure-loving little troublemaker.','quiz'],['Phoenix','🔥','A loyal bird that rises anew.','wand'],['Bowtruckle','🌿','A tiny guardian of wand trees.','spell'],['Thestral','🐎','A mysterious winged creature.','daily'],['Dragon','🐉','Powerful, rare and best admired from afar.','quidditch']];
+function renderCreatures(){$('#creatureGrid').innerHTML=creatures.map(([n,e,d,k])=>{let open=state.creatures.includes(k);return `<div class="creature ${open?'open':''}"><div class="emoji">${e}</div><h4>${open?n:'???'}</h4><p>${open?d:'Complete a magical milestone to discover.'}</p></div>`}).join('')}
+const ach=[['letter','First Owl Post','Generate your acceptance letter.'],['wand','Wand Chosen','Complete the wand ceremony.'],['castle','Castle Explorer','Explore a castle location.'],['spell','Spellcaster','Cast a spell.'],['quiz','Top of the Class','Pass the Charms quiz.'],['daily','Daily Dedication','Claim your daily challenge.'],['quidditch','Seeker','Catch the Golden Snitch.'],['game','Arcade Champion','Win a magical arcade game.']];
+function renderAchievements(){$('#achievementsGrid').innerHTML=ach.map(([k,n,d])=>`<div class="achievement" style="opacity:${state.creatures.includes(k)?1:.4}"><div style="font-size:23px">${state.creatures.includes(k)?'🏅':'🔒'}</div><b>${n}</b><div class="muted">${d}</div></div>`).join('')}
+// Quidditch: each match has its own count; completed results are stored locally.
+state.qBest=Number(state.qBest)||0;state.qHistory=Array.isArray(state.qHistory)?state.qHistory:[];
+let qActive=false,qTime=20,qMatch=0,qTimer=null;
+function renderQHistory(){const h=$('#qHistory');if(!h)return;h.innerHTML=state.qHistory.length?state.qHistory.slice(0,10).map((m,i)=>`<div class="q-history-row"><span>#${state.qHistory.length-i} · ${m.date}</span><b>${m.score} catches</b></div>`).join(''):'No matches played yet.';$('#qBest').textContent=state.qBest+' catches';$('#qLast').textContent=state.qHistory.length?state.qHistory[0].score+' catches':'—'}
+function renderQScore(){ $('#qScore').textContent=qMatch+' catches'; }
+function moveSnitch(){const a=$('#snitchArea'),b=$('#snitch');b.style.left=Math.max(0,Math.random()*(a.clientWidth-48))+'px';b.style.top=Math.max(0,Math.random()*(a.clientHeight-48))+'px'}
+function finishQuidditch(){if(!qActive)return;clearInterval(qTimer);qActive=false;const result={score:qMatch,date:new Date().toLocaleString()};state.qHistory.unshift(result);state.qHistory=state.qHistory.slice(0,10);state.qBest=Math.max(state.qBest,qMatch);state.lastQuidditch=qMatch;state.catches=0;state.points+=0;save();renderQHistory();$('#qTimer').textContent='Time is up! Match saved.';$('#qScore').textContent='0 catches';qMatch=0;toast(`Match over! ${result.score} catches saved to history.`);$('#startQ').textContent='Play Again';}
+$('#startQ').onclick=()=>{if(qActive)return;qActive=true;qTime=20;qMatch=0;renderQScore();$('#startQ').textContent='Match in progress…';$('#qTimer').textContent='Time: 20 seconds';moveSnitch();qTimer=setInterval(()=>{qTime--;$('#qTimer').textContent='Time: '+qTime+' seconds';if(qTime<=0)finishQuidditch()},1000)};
+$('#snitch').onclick=()=>{if(!qActive){toast('Start a match first!');return}qMatch++;state.points+=10;state.catches=qMatch;renderQScore();unlock('quidditch');save();moveSnitch();toast('+10 house points!')};
+renderQHistory();
+$('#addReminder').onclick=()=>{let m=$('#reminderText').value.trim();if(!m)return toast('Write a reminder first.');state.reminders.unshift(m);$('#reminderText').value='';save();toast('Owl post delivered')};
+function professorReply(q){q=q.toLowerCase();if(/spell|lumos|accio|protego|expelliarmus|nox/.test(q))return 'The spellbook is a fine place to begin. Lumos creates light, Nox puts it out, Accio summons an object, and Protego offers a shield. Practise carefully!';if(/house|gryff|slyth|raven|huffle/.test(q))return 'Each Hogwarts house values something different: Gryffindor courage, Slytherin ambition, Ravenclaw wisdom and Hufflepuff loyalty. Your choices matter more than a label.';if(/creature|dragon|phoenix|hippogriff|niffler/.test(q))return 'Magical creatures are fascinating. Remember to respect their boundaries, learn their habits and never approach a dangerous creature without a qualified handler.';if(/class|lesson|potions|charms|herbology/.test(q))return 'Your timetable should include Charms, Transfiguration, Potions, Herbology, History of Magic and Defence Against the Dark Arts. Keep your notes tidy!';if(/quidditch|snitch/.test(q))return 'A Seeker watches the field carefully and reacts quickly. Keep your eyes on the Golden Snitch!';return 'An intriguing question. I suggest exploring the spell library, castle rooms and classroom quiz. Knowledge often reveals the next clue. (This demo professor uses a small offline answer bank.)'}
+function addBubble(s,who){let d=document.createElement('div');d.className='bubble '+who;d.textContent=s;$('#chat').append(d);$('#chat').scrollTop=$('#chat').scrollHeight}
+function ask(){let q=$('#askInput').value.trim();if(!q)return;addBubble('You: '+q,'user');addBubble('Professor: '+professorReply(q),'');$('#askInput').value=''}
+$('#askBtn').onclick=ask;$('#askInput').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+
+// One-time personality character quiz. The result is stored locally and cannot be reset in the interface.
+const characterQuestions=[
+{q:'A friend is in trouble. What do you do first?',a:[['Jump in and protect them, even if it is risky.','Harry'],['Think of the smartest plan and act.','Hermione'],['Stay beside them and make sure they are not alone.','Ron'],['Look for an unusual solution nobody else noticed.','Luna']]},
+{q:'Which quality matters most to you?',a:[['Courage','Harry'],['Knowledge and preparation','Hermione'],['Loyalty and humour','Ron'],['Being true to yourself','Luna']]},
+{q:'You discover a secret passage in Hogwarts. What now?',a:[['Explore it immediately. Adventure!','Harry'],['Research where it leads before entering.','Hermione'],['Bring friends. No way I am going alone.','Ron'],['Follow your curiosity and see where it takes you.','Luna']]},
+{q:'When someone underestimates you, you...',a:[['Prove them wrong through action.','Ginny'],['Work harder until your skills speak for themselves.','Hermione'],['Make a joke and keep going.','Ron'],['Stay calm. You know who you are.','Neville']]},
+{q:'Choose the place where you would feel most at home.',a:[['A lively common room full of brave people.','Harry'],['A quiet library full of books.','Hermione'],['A warm room with friends, snacks and laughter.','Ron'],['A peaceful spot where you can think freely.','Luna']]},
+{q:'What would you want people to remember about you?',a:[['That I stood up for what was right.','Harry'],['That I used what I knew to help others.','Hermione'],['That I never abandoned my friends.','Ron'],['That I had the courage to be myself.','Luna'],['That I grew stronger and found my confidence.','Neville'],['That I was determined and fearless.','Ginny']] }
+];
+const characterProfiles={Harry:['⚡','Harry Potter','Brave, protective and guided by a strong sense of right and wrong. You face difficult moments head-on and care deeply about the people around you.'],Hermione:['📚','Hermione Granger','Curious, clever and prepared. You trust knowledge, think things through and use your abilities to stand up for others.'],Ron:['♟️','Ron Weasley','Loyal, warm-hearted and funny. You bring people together, stay beside your friends and have more courage than you sometimes realise.'],Luna:['🌙','Luna Lovegood','Independent, imaginative and wonderfully original. You see possibilities others overlook and are comfortable being yourself.'],Neville:['🌿','Neville Longbottom','Kind, resilient and quietly courageous. You may doubt yourself sometimes, but you grow stronger when it matters most.'],Ginny:['🔥','Ginny Weasley','Bold, determined and confident. You speak your mind, take initiative and refuse to be defined by anyone else.']};
+let characterAnswers=[];let savedCharacter=localStorage.getItem('ww_character_v1');
+function showCharacterResult(key){const p=characterProfiles[key];$('#characterEmoji').textContent=p[0];$('#characterName').textContent=p[1];$('#characterDescription').textContent=p[2];$('#characterQuiz').style.display='none';$('#characterResult').classList.add('show')}
+function renderCharacterQuestion(){const i=characterAnswers.length;$('#characterStep').textContent=`Question ${i+1} of ${characterQuestions.length}`;$('#characterProgress').style.width=(i/characterQuestions.length*100)+'%';const q=characterQuestions[i];$('#characterQuestions').innerHTML='';const wrap=document.createElement('div');wrap.className='character-question active';const h=document.createElement('h3');h.textContent=q.q;wrap.append(h);const opts=document.createElement('div');opts.className='character-options';q.a.forEach(([label,key])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{characterAnswers.push(key);if(characterAnswers.length===characterQuestions.length){const counts={};characterAnswers.forEach(k=>counts[k]=(counts[k]||0)+1);const best=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);const result=best[0];localStorage.setItem('ww_character_v1',result);savedCharacter=result;$('#characterProgress').style.width='100%';showCharacterResult(result)}else renderCharacterQuestion()};opts.append(b)});wrap.append(opts);$('#characterQuestions').append(wrap)}
+if(savedCharacter&&characterProfiles[savedCharacter])showCharacterResult(savedCharacter);else renderCharacterQuestion();
+
+// Daily tasks rotate by local calendar date and reset automatically each new day.
+const todayKey=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const dailyPool=[['Cast any spell','Cast a spell in the Spell Casting Simulator.','spell'],['Visit a castle location','Explore one room in the 3D castle.','castle'],['Catch the Golden Snitch','Play a round of Quidditch.','quidditch'],['Complete a class quiz','Answer the Charms classroom question.','quiz'],['Choose your wand','Complete the wand ceremony.','wand'],['Play a magical game','Win one game in the arcade.','game']];
+function setupDailyTasks(){const day=todayKey();if(state.dailyTaskDate!==day){state.dailyTaskDate=day;state.dailyTasks=[...dailyPool].sort(()=>Math.random()-.5).slice(0,4).map(x=>({title:x[0],desc:x[1],kind:x[2],done:false}));save()}$('#dailyDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});renderDailyTasks()}
+function renderDailyTasks(){const list=$('#dailyTaskList');if(!list)return;list.innerHTML=state.dailyTasks.map((t,i)=>`<div class="daily-task ${t.done?'done':''}"><input type="checkbox" id="dt${i}" ${t.done?'checked':''} data-task="${i}"><label for="dt${i}"><b>${t.title}</b><div class="muted">${t.desc}</div></label><b>+15 pts</b></div>`).join('');const n=state.dailyTasks.filter(t=>t.done).length;$('#dailyProgress').textContent=`${n} / ${state.dailyTasks.length}`;$('#dailyStatus').textContent=n===state.dailyTasks.length?'All daily tasks complete. Excellent work, wizard!':'Complete tasks to earn 15 points each.';list.querySelectorAll('input').forEach(el=>el.onchange=()=>{const t=state.dailyTasks[+el.dataset.task];if(t.done)return;t.done=true;state.points+=15;if(t.kind==='castle')unlock('castle');if(t.kind==='spell')unlock('spell');if(t.kind==='quiz')unlock('quiz');if(t.kind==='wand')unlock('wand');if(t.kind==='quidditch')unlock('quidditch');if(t.kind==='game')unlock('game');save();renderDailyTasks();toast('Daily task complete! +15 points')})}
+setupDailyTasks();
+// Spell Reflex game
+let reflexTimer=null,reflexStartAt=0,reflexArmed=false;$('#reflexStart').onclick=()=>{clearTimeout(reflexTimer);reflexArmed=false;$('#reflexStage').className='game-stage ready';$('#reflexStage').textContent='Wait for the green signal…';$('#reflexResult').textContent='Do not click early!';reflexTimer=setTimeout(()=>{reflexArmed=true;reflexStartAt=performance.now();$('#reflexStage').className='game-stage go';$('#reflexStage').textContent='CAST NOW! ✨'},1200+Math.random()*2800)};$('#reflexStage').onclick=()=>{if(!reflexArmed){if($('#reflexStage').classList.contains('ready')){$('#reflexResult').textContent='Too early! Start again.';clearTimeout(reflexTimer);$('#reflexStage').className='game-stage';$('#reflexStage').textContent='False start. Try again.'}return}const ms=Math.round(performance.now()-reflexStartAt);reflexArmed=false;$('#reflexResult').textContent=`Your reaction: ${ms} ms`;if(ms<850)awardGame('reflex','Brilliant reflexes! +20 points');else toast('Good attempt. Try to beat 850 ms!')};
+// Potions sequence memory
+const ingredients=['🪶','🍄','🌿','💎'];let potionPattern=[],potionInput=[];$('#potionStart').onclick=()=>{potionPattern=Array.from({length:3},()=>pick(ingredients));potionInput=[];$('#potionSequence').textContent=potionPattern.join('  ');$('#potionResult').textContent='Memorise it, then repeat the ingredients by clicking them.';setTimeout(()=>$('#potionSequence').textContent='🫙 Your turn!',1800)};document.querySelectorAll('[data-potion]').forEach(b=>b.onclick=()=>{if(!potionPattern.length)return;potionInput.push(b.dataset.potion);const i=potionInput.length-1;if(potionInput[i]!==potionPattern[i]){$('#potionResult').textContent='Potion spoiled! Start a new brew.';potionPattern=[];return}if(potionInput.length===potionPattern.length){$('#potionResult').textContent='Perfect potion! +20 points';potionPattern=[];awardGame('potion','Potion brewed! +20 points')}});
+// Runes matching game
+const runeSymbols=['✦','☾','⚝','♜'];let memoryValues=[],memoryOpen=[],memoryMatched=0;function newMemory(){memoryValues=[...runeSymbols,...runeSymbols].sort(()=>Math.random()-.5);memoryOpen=[];memoryMatched=0;$('#memoryResult').textContent='Find all four pairs.';$('#memoryGrid').innerHTML=memoryValues.map((v,i)=>`<button class="memory-card" data-card="${i}">?</button>`).join('');$('#memoryGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>flipRune(+b.dataset.card))}function flipRune(i){const b=$(`[data-card="${i}"]`);if(!b||b.classList.contains('matched')||memoryOpen.includes(i)||memoryOpen.length===2)return;b.textContent=memoryValues[i];b.classList.add('revealed');memoryOpen.push(i);if(memoryOpen.length===2){const [a,c]=memoryOpen;if(memoryValues[a]===memoryValues[c]){$$(`[data-card="${a}"],[data-card="${c}"]`).forEach(x=>x.classList.add('matched'));memoryMatched++;memoryOpen=[];if(memoryMatched===4){$('#memoryResult').textContent='All runes matched! +20 points';awardGame('memory','Runes mastered! +20 points')}}else setTimeout(()=>{[a,c].forEach(k=>{const x=$(`[data-card="${k}"]`);if(x){x.textContent='?';x.classList.remove('revealed')}});memoryOpen=[]},700)}}$('#memoryStart').onclick=newMemory;newMemory();
+function awardGame(key,msg){const day=todayKey();state.gameWins=state.gameWins||{};if(state.gameWins[key]===day){toast('You already earned points for this game today.');return}state.gameWins[key]=day;state.points+=20;unlock('game');save();toast(msg)}
+render();if(state.creatures.length===0){/* discoveries begin locked */}
+
+// Real-world Harry Potter filming-location directory. Map links use place-name searches.
+const realPlaces = [
+ {name:'Alnwick Castle',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Alnwick_Castle_Exterior.JPG?width=1000',photoSource:'https://commons.wikimedia.org/wiki/File:Alnwick_Castle_Exterior.JPG',photoCredit:'EoRdE6 / Wikimedia Commons',region:'England',area:'Northumberland, England',use:'Hogwarts exterior scenes in the first two films; the Outer Bailey hosted Harry’s first broomstick lesson.',map:'Alnwick Castle Northumberland UK',source:'https://www.alnwickcastle.com/about-alnwick-castle/alnwick-castle-on-screen/harry-potter-at-alnwick-castle'},
+ {name:'Durham Cathedral',region:'England',area:'Durham, England',use:'Hogwarts cloisters and interior scenes, including locations used for classroom and corridor sequences.',map:'Durham Cathedral Durham UK',source:'https://www.visitbritain.com/en/things-to-do/visit-harry-potter-filming-locations'},
+ {name:'Gloucester Cathedral',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Gloucester_Cathedral_cloisters.jpg?width=1000',photoSource:'https://commons.wikimedia.org/wiki/File:Gloucester_Cathedral_cloisters.jpg',photoCredit:'Poliphilo / Wikimedia Commons (CC0)',region:'England',area:'Gloucester, England',use:'The atmospheric cloisters doubled as Hogwarts corridors in several films.',map:'Gloucester Cathedral Gloucester UK',source:'https://www.visitbritain.com/en/things-to-do/visit-harry-potter-filming-locations'},
+ {name:'Lacock Abbey',region:'England',area:'Lacock, Wiltshire, England',use:'Hogwarts corridors and classroom locations; the village also appeared as a wizarding-world village.',map:'Lacock Abbey Wiltshire UK',source:'https://www.nationaltrust.org.uk/discover/film-tv/explore-harry-potter-filming-locations'},
+ {name:'Christ Church',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Christ_Church%2C_Oxford%2C_The_Grand_Staircase.jpg?width=1000',photoSource:'https://commons.wikimedia.org/wiki/File:Christ_Church,_Oxford,_The_Grand_Staircase.jpg',photoCredit:'Wikimedia Commons',region:'England',area:'Oxford, England',use:'The grand staircase and architecture helped inspire the Hogwarts Great Hall sequence and look.',map:'Christ Church Oxford UK',source:'https://www.visitbritain.com/en/things-to-do/visit-harry-potter-filming-locations'},
+ {name:'Bodleian Library',region:'England',area:'Oxford, England',use:'Duke Humfrey’s Library and the Divinity School appeared as Hogwarts library and infirmary spaces.',map:'Bodleian Library Oxford UK',source:'https://www.visitbritain.com/en/things-to-do/visit-harry-potter-filming-locations'},
+ {name:'New College Cloisters',region:'England',area:'Oxford, England',use:'The cloisters were used for Hogwarts courtyard scenes, including the scene involving Draco and the ferret.',map:'New College Oxford UK',source:'https://www.ricksteves.com/watch-read-listen/read/articles/harry-potter-sites'},
+ {name:'Hardwick Hall',region:'England',area:'Derbyshire, England',use:'The exterior of Malfoy Manor in Harry Potter and the Deathly Hallows.',map:'Hardwick Hall Derbyshire UK',source:'https://www.nationaltrust.org.uk/discover/film-tv/explore-harry-potter-filming-locations'},
+ {name:'Goathland Station',region:'England',area:'North Yorkshire, England',use:'Hogsmeade railway station in Harry Potter and the Philosopher’s Stone.',map:'Goathland Station North Yorkshire UK',source:'https://www.visitbritain.com/en/things-to-do/visit-harry-potter-filming-locations'},
+ {name:'King’s Cross Station',region:'London',area:'London, England',use:'The real station associated with Platform 9¾ and the Hogwarts Express departures.',map:'Kings Cross Station London UK',source:'https://www.visitbritain.com/en/things-to-do/visit-harry-potter-filming-locations'},
+ {name:'Leadenhall Market',region:'London',area:'London, England',use:'A London market location used for Diagon Alley visuals and the Leaky Cauldron entrance area.',map:'Leadenhall Market London UK',source:'https://www.ricksteves.com/watch-read-listen/read/articles/harry-potter-sites'},
+ {name:'Millennium Bridge',region:'London',area:'London, England',use:'Featured in the opening attack sequence of Harry Potter and the Half-Blood Prince.',map:'Millennium Bridge London UK',source:'https://www.ricksteves.com/watch-read-listen/read/articles/harry-potter-sites'},
+ {name:'Lambeth Bridge',region:'London',area:'London, England',use:'The Knight Bus squeezes between traffic on this bridge in Prisoner of Azkaban.',map:'Lambeth Bridge London UK',source:'https://www.ricksteves.com/watch-read-listen/read/articles/harry-potter-sites'},
+ {name:'Warner Bros. Studio Tour London',region:'England',area:'Leavesden, Hertfordshire, England',use:'Studio sets, props, costumes and the detailed Hogwarts castle model used in the films.',map:'Warner Bros Studio Tour London Leavesden UK',source:'https://www.wbstudiotour.co.uk/'},
+ {name:'Glenfinnan Viaduct',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Glenfinnan_viaduct.jpg?width=1000',photoSource:'https://commons.wikimedia.org/wiki/File:Glenfinnan_viaduct.jpg',photoCredit:'Flaxton / Wikimedia Commons (public domain)',region:'Scotland',area:'Glenfinnan, Scottish Highlands',use:'The famous railway viaduct crossed by the Hogwarts Express.',map:'Glenfinnan Viaduct Scotland',source:'https://www.visitbritain.com/en/things-to-do/visit-harry-potter-filming-locations'},
+ {name:'Loch Shiel',region:'Scotland',area:'Highlands, Scotland',use:'The lake landscape used for views of the Hogwarts grounds and Black Lake.',map:'Loch Shiel Scotland',source:'https://www.ricksteves.com/watch-read-listen/read/articles/harry-potter-sites'},
+ {name:'Glencoe',region:'Scotland',area:'Highlands, Scotland',use:'Dramatic landscapes used for Hogwarts grounds and outdoor scenes, especially in Prisoner of Azkaban.',map:'Glencoe Scotland',source:'https://www.ricksteves.com/watch-read-listen/read/articles/harry-potter-sites'},
+ {name:'Steall Falls',region:'Scotland',area:'Glen Nevis, Scotland',use:'The spectacular waterfall and gorge landscape featured around the Triwizard Tournament setting.',map:'Steall Falls Glen Nevis Scotland',source:'https://www.ricksteves.com/watch-read-listen/read/articles/harry-potter-sites'},
+ {name:'Freshwater West',region:'Wales',area:'Pembrokeshire, Wales',use:'The beach location for Shell Cottage and the poignant Dobby scene in Deathly Hallows.',map:'Freshwater West Pembrokeshire Wales',source:'https://www.nationaltrust.org.uk/discover/film-tv/explore-harry-potter-filming-locations'},
+ {name:'Ashridge Estate',region:'England',area:'Hertfordshire, England',use:'Woodland setting used for the Quidditch World Cup arrival sequence in Goblet of Fire.',map:'Ashridge Estate Hertfordshire UK',source:'https://www.nationaltrust.org.uk/discover/film-tv/explore-harry-potter-filming-locations'},
+ {name:'Lavenham Guildhall',region:'England',area:'Lavenham, Suffolk, England',use:'The village of Lavenham helped portray Godric’s Hollow in Deathly Hallows: Part 1.',map:'Lavenham Guildhall Suffolk UK',source:'https://www.nationaltrust.org.uk/discover/film-tv/explore-harry-potter-filming-locations'},
+ {name:'Seven Sisters Cliffs',region:'England',area:'East Sussex, England',use:'The coastal landscape appears in the journey to the Quidditch World Cup in Goblet of Fire.',map:'Seven Sisters Cliffs East Sussex UK',source:'https://www.ricksteves.com/watch-read-listen/read/articles/harry-potter-sites'},
+ {name:'Malham Cove',region:'England',area:'Yorkshire Dales, England',use:'The limestone landscape appeared in the camping journey in Deathly Hallows: Part 1.',map:'Malham Cove Yorkshire UK',source:'https://locationledger.co.uk/guides/harry-potter/'}
+];
+function renderRealPlaces(region='all'){
+ const grid=document.getElementById('realPlaceGrid');if(!grid)return;
+ const rows=realPlaces.filter(p=>region==='all'||p.region===region);
+ grid.innerHTML=rows.map(p=>`<article class="real-place">${p.photo?`<img class="real-place-photo" src="${p.photo}" alt="Real photograph of ${p.name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.classList.add('missing')">`:''}<div class="real-place-body"><div class="place-region">${p.region} · ${p.area}</div><h3>${p.name}</h3><p>${p.use}</p><div class="place-links"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.map)}" target="_blank" rel="noopener">📍 Open map</a><a href="${p.source}" target="_blank" rel="noopener">Film location details ↗</a></div>${p.photoSource?`<div class="real-photo-credit">Photo: <a href="${p.photoSource}" target="_blank" rel="noopener">${p.photoCredit||'Wikimedia Commons · view licence'}</a></div>`:''}</div></article>`).join('');
+}
+document.querySelectorAll('#placeFilters button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('#placeFilters button').forEach(x=>x.classList.toggle('active',x===b));
+ renderRealPlaces(b.dataset.region);
+}));
+renderRealPlaces();
+
+
+// ===== VERSION 5.0: Student life, Patronus, quests, pets, duels and local House Cup =====
+state.profile = state.profile || {};
+state.patronus = state.patronus || null;
+state.pet = state.pet || null;
+state.petBond = state.petBond || 0;
+state.quests = state.quests || [];
+state.duelWins = state.duelWins || 0;
+state.houseCup = state.houseCup || {Gryffindor:0,Slytherin:0,Ravenclaw:0,Hufflepuff:0};
+state.worldTime = state.worldTime || 'day';
+state.worldWeather = state.worldWeather || 'clear';
+
+function safeText(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function updateV5(){try{render();}catch(e){console.warn('Legacy render refresh:',e)}}
+function saveV5(){localStorage.setItem('ww2',JSON.stringify(state));updateV5();}
+
+// Student passport
+function drawPassport(){
+ const p=state.profile||{};
+ if($('#passportName'))$('#passportName').value=p.name||'';
+ if($('#passportHouse'))$('#passportHouse').value=p.house||state.house;
+ if($('#passportYear'))$('#passportYear').value=p.year||'First Year';
+ if($('#passportTitle'))$('#passportTitle').value=p.title||'';
+ if($('#passportCard'))$('#passportCard').innerHTML=p.name?
+  `<div style="font:11px Cinzel;letter-spacing:2px;color:#d5b36a">✦ HOGWARTS SCHOOL OF WITCHCRAFT AND WIZARDRY ✦</div><h2 style="font:24px Cinzel;color:#f1d99c;margin:8px 0">${safeText(p.name)}</h2><p>${safeText(p.year)} · ${safeText(p.house)}</p><p class="v5-muted">${safeText(p.title||'Student of Hogwarts')}</p><div class="v5-chip">OFFICIAL STUDENT RECORD</div><div class="v5-chip">BROWSER PROFILE</div>`:
+  'Your student details will appear here after you save your passport.';
+}
+$('#savePassport').onclick=()=>{
+ const name=$('#passportName').value.trim();if(!name){toast('Enter your student name first.');return}
+ state.profile={name,house:$('#passportHouse').value,year:$('#passportYear').value,title:$('#passportTitle').value.trim()};
+ state.house=state.profile.house;saveV5();drawPassport();$('#duelPlayerName').textContent=name;toast('Your Hogwarts passport has been saved.');
+};
+$('#printPassport').onclick=()=>{if(!state.profile.name){toast('Save your passport first.');return}const w=window.open('','_blank');if(!w){toast('Allow pop-ups to print your passport.');return}w.document.write(`<html><head><title>Hogwarts Passport</title></head><body style="font-family:Georgia;text-align:center;padding:50px;border:8px double #8b6b34"><h1>Hogwarts School of Witchcraft and Wizardry</h1><h2>Student Passport</h2><h1>${safeText(state.profile.name)}</h1><p>${safeText(state.profile.year)} · ${safeText(state.profile.house)}</p><p>${safeText(state.profile.title||'Student')}</p>
+</body></html>`);w.document.close();w.print()};
+drawPassport();if(state.profile.name)$('#duelPlayerName').textContent=state.profile.name;
+
+// Patronus quiz, with a simple deterministic scoring system.
+const patronusQuestions=[
+ {q:'When trouble finds your friends, you…',a:[['Protect them immediately','stag'],['Find a clever plan','otter'],['Keep everyone calm','hare'],['Face the danger head-on','wolf']]},
+ {q:'Choose the place where you feel most at peace.',a:[['A quiet forest path','wolf'],['A bright library','otter'],['A wide open lake','stag'],['A cosy garden','hare']]},
+ {q:'What quality matters most to you?',a:[['Courage','stag'],['Curiosity','otter'],['Loyalty','wolf'],['Kindness','hare']]},
+ {q:'Pick a magical companion energy.',a:[['Noble and protective','stag'],['Playful and inventive','otter'],['Independent and brave','wolf'],['Gentle and observant','hare']]}
+];
+let patronusAnswers={};
+function drawPatronus(){
+ const box=$('#patronusQuiz');if(!box)return;
+ box.innerHTML=patronusQuestions.map((q,i)=>`<div style="padding:12px 0;border-bottom:1px solid #55465b"><b>${i+1}. ${q.q}</b>${q.a.map((a,j)=>`<button class="v5-answer ${patronusAnswers[i]===j?'selected':''}" data-q="${i}" data-a="${j}">${a[0]}</button>`).join('')}</div>`).join('');
+ box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{patronusAnswers[b.dataset.q]=Number(b.dataset.a);drawPatronus()});
+}
+drawPatronus();
+if(state.patronus)$('#patronusResult').innerHTML=`Your Patronus: <b>${safeText(state.patronus.name)}</b> ${state.patronus.emoji}<p class="v5-muted">${safeText(state.patronus.desc)}</p>`;
+$('#patronusSubmit').onclick=()=>{
+ if(Object.keys(patronusAnswers).length!==4){toast('Answer all four questions to reveal your Patronus.');return}
+ const scores={stag:0,otter:0,hare:0,wolf:0};patronusQuestions.forEach((q,i)=>scores[q.a[patronusAnswers[i]][1]]++);
+ const key=Object.entries(scores).sort((a,b)=>b[1]-a[1])[0][0];
+ const results={stag:{name:'Stag',emoji:'🦌',desc:'Noble, courageous and protective. You stand tall for the people who matter.'},otter:{name:'Otter',emoji:'🦦',desc:'Inventive, curious and quick-thinking. Your cleverness is your quiet magic.'},hare:{name:'Hare',emoji:'🐇',desc:'Gentle, observant and resilient. Your calm spirit is stronger than it looks.'},wolf:{name:'Wolf',emoji:'🐺',desc:'Loyal, independent and brave. You protect your pack and trust your instincts.'}};
+ state.patronus=results[key];saveV5();$('#patronusResult').innerHTML=`<div style="font-size:55px">${results[key].emoji}</div><h3 style="font:22px Cinzel;color:#f1d99c">Your Patronus is the ${results[key].name}!</h3><p>${results[key].desc}</p>`;toast('A silver light reveals your Patronus.');
+};
+$('#patronusReset').onclick=()=>{patronusAnswers={};drawPatronus();$('#patronusResult').textContent='Answer the questions to reveal your Patronus.'};
+
+// Story missions
+const questData=[
+ ['The Lost Portrait','Find the portrait of the missing seventh-floor wizard.','Explore the castle in first-person mode.',20],
+ ['A Message from the Owlery','Deliver a note to the Head of House.','Adopt a magical companion.',15],
+ ['The First Defence Lesson','Prove you can protect yourself in a duel.','Win a wizard duel.',25],
+ ['The Forbidden Shelf','Decode a clue hidden in the library.','Complete the Patronus discovery.',15],
+ ['The House Challenge','Represent your house with pride.','Complete a rival-house challenge.',25]
+];
+function drawQuests(){
+ const box=$('#questList');if(!box)return;
+ box.innerHTML=questData.map((q,i)=>{const done=state.quests.includes(i);return `<div class="v5-task"><div style="flex:1"><b>${q[0]}</b><div class="v5-muted">${q[1]} · ${q[2]}</div></div><button class="v5-btn ${done?'alt':''}" data-quest="${i}" ${done?'disabled':''}>${done?'Completed':'Claim mission'}</button></div>`}).join('');
+ box.querySelectorAll('[data-quest]').forEach(b=>b.onclick=()=>completeQuest(Number(b.dataset.quest)));
+ $('#questDone').textContent=`${state.quests.length}/5`;$('#questPoints').textContent=state.quests.reduce((n,i)=>n+questData[i][3],0);$('#questBar').style.width=(state.quests.length/5*100)+'%';
+}
+function completeQuest(i){
+ const prerequisites=[()=>window.fpHasExplored,()=>!!state.pet,()=>state.duelWins>0,()=>!!state.patronus,()=>!!state.houseChallengeDone];
+ if(!prerequisites[i]()){toast(['Explore the castle first.','Adopt a companion first.','Win a duel first.','Discover your Patronus first.','Complete a house challenge first.'][i]);return}
+ if(!state.quests.includes(i)){state.quests.push(i);state.points+=questData[i][3];state.houseCup[state.house]=(state.houseCup[state.house]||0)+questData[i][3];saveV5();drawQuests();drawHouseBoard();toast(`Mission complete! +${questData[i][3]} house points.`)}
+}
+drawQuests();
+
+// Magical companion
+function drawPet(){
+ const p=state.pet;if(!p){$('#petCard').innerHTML='<span class="v5-pet">🦉</span><h3>No companion adopted yet</h3><p class="v5-muted">Choose a magical friend to begin.</p>';return}
+ $('#petCard').innerHTML=`<div class="v5-pet">${p.emoji}</div><h3>${safeText(p.name)}</h3><p>${safeText(p.type)} · Bond level ${Math.min(10,Math.floor(state.petBond/2)+1)}</p><div class="v5-progress"><i style="width:${Math.min(100,state.petBond*10)}%"></i></div><p class="v5-muted">Bond ${state.petBond}/10 · Care for your companion to strengthen your friendship.</p>`;
+}
+$('#adoptPet').onclick=()=>{const [emoji,type]=$('#petType').value.split('|');const name=$('#petName').value.trim();if(!name){toast('Give your companion a name first.');return}if(state.pet){toast('You already have a companion. Your friend is waiting for you.');return}state.pet={emoji,type,name};state.petBond=1;saveV5();drawPet();drawQuests();toast(`${name} has joined your Hogwarts journey.`)};
+$('#feedPet').onclick=()=>{if(!state.pet){toast('Adopt a companion first.');return}if(state.petBond>=10){toast('Your bond is already at its maximum.');return}state.petBond=Math.min(10,state.petBond+1);saveV5();drawPet();toast(`${state.pet.name} is delighted! Bond increased.`)};
+drawPet();
+
+// Duel game
+let duel={player:100,opponent:100,finished:false};
+function resetDuel(){
+ duel={player:100,opponent:100,finished:false};
+ $('#playerHealth').style.width='100%';$('#opponentHealth').style.width='100%';$('#playerHealthText').textContent='100 / 100 health';$('#opponentHealthText').textContent='100 / 100 health';
+ $('#duelOpponentName').textContent=pick(['Slytherin Challenger','Ravenclaw Duelist','Hufflepuff Champion','Gryffindor Prefect']);
+ $('#duelLog').textContent='The duel begins. Choose a spell and cast!';
+}
+function updateDuel(){
+ $('#playerHealth').style.width=duel.player+'%';$('#opponentHealth').style.width=duel.opponent+'%';
+ $('#playerHealthText').textContent=duel.player+' / 100 health';$('#opponentHealthText').textContent=duel.opponent+' / 100 health';
+}
+$('#duelNew').onclick=resetDuel;
+$('#duelCast').onclick=()=>{
+ if(duel.finished){toast('Start a new duel first.');return}
+ const spell=$('#duelSpell').value;let message='';
+ if(spell==='protego'){duel.player=Math.min(100,duel.player+10);message='Protego! Your shield absorbs the next strike.'}
+ else {const damage=spell==='incendio'?pick([22,25,28]):spell==='expelliarmus'?pick([15,18,21]):pick([18,20,23]);duel.opponent=Math.max(0,duel.opponent-damage);message=`${spell[0].toUpperCase()+spell.slice(1)} hits for ${damage} damage.`}
+ if(duel.opponent>0){
+  const enemy=pick(['Stupefy','Expelliarmus','Impedimenta']);let damage=enemy==='Impedimenta'?13:enemy==='Expelliarmus'?16:18;
+  if(spell==='protego')damage=Math.floor(damage/2);
+  duel.player=Math.max(0,duel.player-damage);message+=` Opponent casts ${enemy}, dealing ${damage} damage.`;
+ }
+ updateDuel();
+ if(duel.opponent===0){duel.finished=true;state.duelWins++;state.points+=20;state.houseCup[state.house]=(state.houseCup[state.house]||0)+20;saveV5();drawHouseBoard();message+=' You win! +20 house points.';drawQuests()}
+ else if(duel.player===0){duel.finished=true;message+=' You have been disarmed. Try another duel.'}
+ $('#duelLog').textContent=message;
+};
+resetDuel();
+
+// House Cup local challenge board
+function drawHouseBoard(){
+ const body=$('#liveHouseBoard');if(!body)return;
+ const icons={Gryffindor:'🦁',Slytherin:'🐍',Ravenclaw:'🦅',Hufflepuff:'🦡'};
+ body.innerHTML=Object.entries(state.houseCup).sort((a,b)=>b[1]-a[1]).map(([h,p])=>`<tr><td>${icons[h]} ${h}${h===state.house?' (your house)':''}</td><td>${p}</td></tr>`).join('');
+}
+$('#houseChallenge').onclick=()=>{
+ const rival=$('#rivalHouse').value;if(rival===state.house){toast('Choose a rival house, not your own.');return}
+ const win=Math.random()>.42;const myGain=win?30:10;const rivalGain=win?8:20;
+ state.houseCup[state.house]=(state.houseCup[state.house]||0)+myGain;
+ state.houseCup[rival]=(state.houseCup[rival]||0)+rivalGain;
+ state.points+=myGain;state.houseChallengeDone=true;saveV5();drawHouseBoard();drawQuests();
+ $('#houseChallengeResult').innerHTML=win?`<b>🏆 ${state.house} wins!</b><p>+${myGain} points for your house. ${rival} earns ${rivalGain} consolation points.</p>`:`<b>⚔️ ${rival} wins this round.</b><p>Your house still earns ${myGain} participation points. ${rival} earns ${rivalGain}.</p>`;
+};
+drawHouseBoard();
+
+// Keep legacy house selector and new passport in sync.
+if($('#passportHouse'))$('#passportHouse').value=state.profile.house||state.house;
+$('#houseSelect').addEventListener('change',e=>{state.house=e.target.value;if(state.profile.name)state.profile.house=state.house;saveV5();drawPassport();drawHouseBoard()});
+$('#passportHouse').addEventListener('change',e=>{if(state.profile.name){state.profile.house=e.target.value;state.house=e.target.value;saveV5();drawPassport();drawHouseBoard()}});
+
+// World ambience controls are shared with the first-person scene module.
+function applyWorldSettings(){
+ state.worldTime=$('#worldTime').value;state.worldWeather=$('#worldWeather').value;localStorage.setItem('ww2',JSON.stringify(state));
+ window.dispatchEvent(new CustomEvent('ww-world-settings',{detail:{time:state.worldTime,weather:state.worldWeather}}));
+ $('#ambienceStatus').textContent=`${state.worldTime} · ${state.worldWeather}`;
+}
+$('#worldTime').value=state.worldTime;$('#worldWeather').value=state.worldWeather;
+$('#applyAmbience').onclick=applyWorldSettings;
+let ambienceCtx=null,ambienceOsc=null,ambienceGain=null;
+$('#ambienceSound').onclick=()=>{
+ try{
+  if(!ambienceCtx){ambienceCtx=new (window.AudioContext||window.webkitAudioContext)();ambienceOsc=ambienceCtx.createOscillator();const filter=ambienceCtx.createBiquadFilter();ambienceGain=ambienceCtx.createGain();ambienceOsc.type='sine';ambienceOsc.frequency.value=68;filter.type='lowpass';filter.frequency.value=180;ambienceGain.gain.value=.018;ambienceOsc.connect(filter).connect(ambienceGain).connect(ambienceCtx.destination);ambienceOsc.start();$('#ambienceSound').textContent='Disable ambience sound';$('#ambienceStatus').textContent='Soft ambient tone on'}
+  else if(ambienceCtx.state==='running'){ambienceCtx.suspend();$('#ambienceSound').textContent='Enable ambience sound';$('#ambienceStatus').textContent='Sound off'}
+  else{ambienceCtx.resume();$('#ambienceSound').textContent='Disable ambience sound';$('#ambienceStatus').textContent='Soft ambient tone on'}
+ }catch(e){toast('Audio is not available in this browser.')}
+};
+
+</script><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}</script><script type="module">
+const host=document.getElementById('hogwarts3d');
+(async()=>{try{
+const THREE=await import('three');
+const {OrbitControls}=await import('https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/controls/OrbitControls.js');
+if(host){
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x172536);scene.fog=new THREE.Fog(0x172536,38,100);
+ const camera=new THREE.PerspectiveCamera(48,host.clientWidth/host.clientHeight,.1,180);camera.position.set(24,18,30);
+ let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(err){host.innerHTML='<div class="scene-loading">Your browser could not start WebGL. Enable hardware acceleration in Chrome, update your graphics driver, then reload this page.</div>';throw err;}renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;host.innerHTML='';host.appendChild(renderer.domElement);
+ const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.48;controls.minDistance=8;controls.maxDistance=65;
+ scene.add(new THREE.HemisphereLight(0xb9d5ff,0x403329,2));const sun=new THREE.DirectionalLight(0xffdfaa,3);sun.position.set(-15,28,12);sun.castShadow=true;scene.add(sun);
+ const mat=(color,roughness=.82)=>new THREE.MeshStandardMaterial({color,roughness});const stone=mat(0x77727b),darkStone=mat(0x514c5c),roof=mat(0x3d293e),gold=mat(0xe2b95f,.35),grass=mat(0x263b32),wood=mat(0x553b2a),glass= new THREE.MeshStandardMaterial({color:0xffd88a,emissive:0xb8782b,emissiveIntensity:.45});
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),grass);ground.rotation.x=-Math.PI/2;ground.position.y=-.18;ground.receiveShadow=true;scene.add(ground);
+ const castleGroup=new THREE.Group();scene.add(castleGroup);
+ function box(parent,x,y,z,w,h,d,material){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+ function tower(parent,x,z,r,h){const shaft=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,10),stone);shaft.position.set(x,h/2,z);shaft.castShadow=true;parent.add(shaft);const cap=new THREE.Mesh(new THREE.ConeGeometry(r*1.35,r*1.15,10),roof);cap.position.set(x,h+h*.57,z);cap.castShadow=true;parent.add(cap);box(parent,x,h*.55,z+r*.98,.28,h*.28,.12,glass)}
+ // Main keep, wings, courtyards and varied towers create a recognizable, explorable castle silhouette.
+ box(castleGroup,0,3,0,15,6,10,stone);box(castleGroup,-10,2.2,1,7,4.4,8,darkStone);box(castleGroup,10,2.4,1,7,4.8,8,stone);box(castleGroup,0,1.8,-7,11,3.6,5,darkStone);
+ for(let x=-6;x<=6;x+=3){box(castleGroup,x,3.1,5.08,.75,1.45,.12,glass);box(castleGroup,x,3.1,-5.08,.75,1.45,.12,glass)}
+ tower(castleGroup,-10,-3,1.65,11);tower(castleGroup,10,-3,1.7,13);tower(castleGroup,-5,3,1.25,9);tower(castleGroup,5,3,1.25,10);tower(castleGroup,0,-7,1.8,16);tower(castleGroup,-15,4,1.1,7);tower(castleGroup,15,4,1.1,8);
+ // Additional Gothic silhouette details: smaller turrets, roof ridges, buttresses and battlements.
+ function turret(parent,x,z,r,h){const shaft=new THREE.Mesh(new THREE.CylinderGeometry(r*.78,r,h,9),darkStone);shaft.position.set(x,h/2+5,z);shaft.castShadow=true;parent.add(shaft);const cone=new THREE.Mesh(new THREE.ConeGeometry(r*1.5,h*.42,9),roof);cone.position.set(x,h+5+h*.21,z);cone.castShadow=true;parent.add(cone);const finial=new THREE.Mesh(new THREE.SphereGeometry(.13,8,8),gold);finial.position.set(x,h+5+h*.42,z);parent.add(finial)}
+ for(const [x,z,h] of [[-7,-5,5],[7,-5,6],[-13,-1,4],[13,-1,5],[-3,5,4],[3,5,4]])turret(castleGroup,x,z,.65,h);
+ // Stone courses and tall lancet-style windows on the main keep.
+ for(let y=1.1;y<6;y+=1.15){box(castleGroup,0,y,5.08,15.15,.09,.16,darkStone);box(castleGroup,-7.58,y,0,.12,.09,9.9,darkStone);box(castleGroup,7.58,y,0,.12,.09,9.9,darkStone)}
+ for(let x=-6;x<=6;x+=2){box(castleGroup,x,3.2,5.17,.38,1.9,.12,glass);box(castleGroup,x,3.2,-5.17,.38,1.9,.12,glass)}
+ // Crenellated parapets along the roofline.
+ for(let x=-7;x<=7;x+=1.2){box(castleGroup,x,6.35,5,.55,.7,.65,stone);box(castleGroup,x,6.35,-5,.55,.7,.65,stone)}
+ for(let z=-4;z<=4;z+=1.2){box(castleGroup,-7.5,6.35,z,.65,.7,.55,stone);box(castleGroup,7.5,6.35,z,.65,.7,.55,stone)}
+ // A more substantial arched approach bridge with low stone rails.
+ box(castleGroup,0,.35,12,4,.55,12,darkStone);box(castleGroup,-2,1,12,.25,1.1,12,stone);box(castleGroup,2,1,12,.25,1.1,12,stone);
+ for(let z=7;z<=17;z+=2) {box(castleGroup,-2,1.7,z,.32,.5,.32,stone);box(castleGroup,2,1.7,z,.32,.5,.32,stone)}
+ // Distant rugged mountain forms make the castle sit in a wider Highland-like landscape.
+ const mountainMat=mat(0x303747);
+ for(let i=0;i<9;i++){const peak=new THREE.Mesh(new THREE.ConeGeometry(7+Math.random()*5,12+Math.random()*10,7),mountainMat);peak.position.set(-55+i*14,5,-42-Math.random()*10);peak.castShadow=true;scene.add(peak)}
+ // Warm windows glow against the cool evening light.
+ for(let x=-6;x<=6;x+=3)for(let z of [-5.25,5.25]){const light=new THREE.PointLight(0xffbd65,.28,7);light.position.set(x,3.2,z);castleGroup.add(light)}
+
+ // Gatehouse and bridge
+ box(castleGroup,0,1.8,7,5,3.6,2,darkStone);const gate=new THREE.Mesh(new THREE.BoxGeometry(1.5,2.5,.25),wood);gate.position.set(0,1.25,8.08);castleGroup.add(gate);box(castleGroup,0,.1,13,3,.2,10,mat(0x77736d));
+ // distant mountains and pine-like trees
+ for(let i=0;i<18;i++){const x=(Math.random()-.5)*75,z=-20-Math.random()*38;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,2,6),wood);trunk.position.set(x,1,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.ConeGeometry(1.5,4,7),mat(0x172b27));crown.position.set(x,3.5,z);scene.add(crown)}
+ const locations=[
+  {name:'Great Hall',pos:[0,4,1],desc:'Enter the candlelit dining hall beneath its enchanted ceiling. Long oak tables and floating candles await.',kind:'hall'},
+  {name:'Library',pos:[-10,5,1],desc:'Explore towering shelves, reading tables and the mysterious restricted section.',kind:'library'},
+  {name:'Potions Dungeon',pos:[10,5,1],desc:'Descend into the dungeon classroom, where cauldrons simmer beneath stone arches.',kind:'potions'},
+  {name:'Astronomy Tower',pos:[0,16,-7],desc:'Climb to the highest tower and study the night sky above the grounds.',kind:'tower'},
+  {name:'Greenhouses',pos:[-18,1,12],desc:'Step into glass greenhouses filled with magical plants and botanical curiosities.',kind:'greenhouse'},
+  {name:'Quidditch Pitch',pos:[20,1,12],desc:'Visit the pitch, stands and goal hoops where house teams compete.',kind:'pitch'}
+ ];
+ const markerGroup=new THREE.Group();scene.add(markerGroup);const markerMeshes=[];
+ locations.forEach((loc,i)=>{const g=new THREE.Group();g.position.set(...loc.pos);const orb=new THREE.Mesh(new THREE.SphereGeometry(.48,16,16),new THREE.MeshStandardMaterial({color:0xffd36c,emissive:0xb97922,emissiveIntensity:1.2}));g.add(orb);const ring=new THREE.Mesh(new THREE.TorusGeometry(.72,.055,8,24),gold);ring.rotation.x=Math.PI/2;g.add(ring);const stem=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.8,6),gold);stem.position.y=-.65;g.add(stem);g.userData.location=loc;markerGroup.add(g);markerMeshes.push(orb,ring)});
+ let interior=false;const interiorGroup=new THREE.Group();scene.add(interiorGroup);
+ function clearInterior(){while(interiorGroup.children.length){const o=interiorGroup.children.pop();o.geometry?.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material?.dispose()}}
+ function enter(loc){interior=true;markerGroup.visible=false;castleGroup.visible=false;interiorGroup.visible=true;clearInterior();const wallmat=mat(0x65596a),floor=mat(0x403348),trim=mat(0xc49c58),windowmat=glass;box(interiorGroup,0,-.3,0,18,.5,16,floor);box(interiorGroup,0,5,-8,18,10,.5,wallmat);box(interiorGroup,-9,5,0,.5,10,16,wallmat);box(interiorGroup,9,5,0,.5,10,16,wallmat);box(interiorGroup,0,5,8,18,10,.5,wallmat);
+  for(let x=-7;x<=7;x+=4){box(interiorGroup,x,5,-7.7,1.1,2,.12,windowmat);box(interiorGroup,x,5,7.7,1.1,2,.12,windowmat)}
+  if(loc.kind==='hall'){for(let z=-5;z<=5;z+=5){box(interiorGroup,0,1,z,13,.35,1.5,wood);for(let x=-5;x<=5;x+=2.5){box(interiorGroup,x,1.7,z,.18,1,.18,trim)}}for(let i=0;i<12;i++){const candle=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,.65,8),mat(0xf4e6c7));candle.position.set((i%4-1.5)*3,6.2+Math.sin(i)*.4,-5+Math.floor(i/4)*5);interiorGroup.add(candle);const flame=new THREE.PointLight(0xffc66d,.6,4);flame.position.copy(candle.position).y+=.5;interiorGroup.add(flame)}}
+  else if(loc.kind==='library'){for(let x=-7;x<=7;x+=3.5){box(interiorGroup,x,3.1,-6,2.5,6,.7,wood);for(let y=1;y<6;y+=.8)box(interiorGroup,x,y,-5.58,2.1,.12,.08,trim)}box(interiorGroup,0,1,0,5,.3,2,wood)}
+  else if(loc.kind==='potions'){for(let x=-6;x<=6;x+=4){const pot=new THREE.Mesh(new THREE.CylinderGeometry(.8,1,.9,16),mat(0x262b32));pot.position.set(x,.5,-2);interiorGroup.add(pot);const brew=new THREE.Mesh(new THREE.CircleGeometry(.72,20),mat(0x46a66c));brew.rotation.x=-Math.PI/2;brew.position.set(x,.97,-2);interiorGroup.add(brew)}for(let x=-6;x<=6;x+=3)box(interiorGroup,x,2.5,4,1.4,2,.6,wood)}
+  else if(loc.kind==='tower'){const starMat=new THREE.MeshBasicMaterial({color:0xe7d6a3});for(let i=0;i<55;i++){const star=new THREE.Mesh(new THREE.SphereGeometry(.045,6,6),starMat);star.position.set((Math.random()-.5)*28,3+Math.random()*15,-12-Math.random()*8);interiorGroup.add(star)}const scope=new THREE.Mesh(new THREE.CylinderGeometry(.15,.2,3,12),trim);scope.rotation.z=-.45;scope.position.set(0,2,0);interiorGroup.add(scope)}
+  else if(loc.kind==='greenhouse'){for(let x=-6;x<=6;x+=3){box(interiorGroup,x,1.4,0,.3,2.8,.3,trim);const plant=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),mat(0x3e8b55));plant.position.set(x,2.5,-1);interiorGroup.add(plant)}}
+  else if(loc.kind==='pitch'){for(let x=-6;x<=6;x+=6){const hoop=new THREE.Mesh(new THREE.TorusGeometry(1,.08,8,24),trim);hoop.position.set(x,3,-3);interiorGroup.add(hoop);const pole=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,4,8),wood);pole.position.set(x,2,-3);interiorGroup.add(pole)}}
+  document.getElementById('castleMode').textContent='📍 Exploring · '+loc.name;document.getElementById('castleBack').style.display='inline-block';document.getElementById('roomInfo').textContent=loc.desc;document.querySelectorAll('.room').forEach(b=>b.classList.toggle('active',b.textContent===loc.name));camera.position.set(0,7,17);controls.target.set(0,2,0);controls.minDistance=5;controls.maxDistance=28;controls.maxPolarAngle=Math.PI*.85;controls.update();if(window.WWAPI)window.WWAPI.unlock('castle');}
+ function back(){interior=false;interiorGroup.visible=false;markerGroup.visible=true;castleGroup.visible=true;document.getElementById('castleMode').textContent='🏰 Castle grounds · Exterior view';document.getElementById('castleBack').style.display='none';camera.position.set(24,18,30);controls.target.set(0,4,0);controls.minDistance=8;controls.maxDistance=65;controls.maxPolarAngle=Math.PI*.48;controls.update();document.querySelectorAll('.room').forEach(b=>b.classList.remove('active'));document.getElementById('roomInfo').textContent='Choose another glowing marker to explore a location.'}
+ interiorGroup.visible=false;const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();renderer.domElement.addEventListener('pointerdown',e=>{if(interior)return;const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects(markerMeshes,false);if(hits.length){let node=hits[0].object;while(node&&!node.userData.location)node=node.parent;const loc=node?.userData.location;if(loc)enter(loc)}});
+ const roomBtns=document.getElementById('rooms');locations.forEach(loc=>{const b=document.createElement('button');b.className='room';b.textContent=loc.name;b.onclick=()=>enter(loc);roomBtns.appendChild(b)});
+ document.getElementById('castleBack').onclick=back;document.getElementById('castleReset').onclick=()=>interior?back():(camera.position.set(24,18,30),controls.target.set(0,4,0),controls.update());
+ const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();markerGroup.children.forEach((g,i)=>{g.position.y=locations[i].pos[1]+Math.sin(t*2+i)*.18;g.rotation.y=t*.45});controls.update();renderer.render(scene,camera)}animate();
+ const resize=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)});resize.observe(host);
+}
+}catch(err){console.error('Hogwarts 3D scene failed to load:',err);if(host)host.innerHTML='<div class="scene-loading" style="padding:24px;text-align:center">The 3D castle could not load. Check your internet connection, open this page using Chrome or a local server such as VS Code Live Server, and make sure hardware acceleration is enabled.</div>';}})();
+</script>
+
+<script type="module">
+(async()=>{
+ const canvas=document.getElementById('firstPersonCanvas');if(!canvas)return;
+ const overlay=document.getElementById('fpOverlay'),hud=document.getElementById('fpHud'),hint=document.getElementById('fpInteract');
+ const startBtn=document.getElementById('fpStart'),overlayBtn=document.getElementById('fpOverlayStart'),exitBtn=document.getElementById('fpExit');
+ try{
+  const THREE=await import('three');
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0x171523);scene.fog=new THREE.Fog(0x171523,24,95);
+  const camera=new THREE.PerspectiveCamera(74,1,.1,180);camera.position.set(0,1.65,5);
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
+  scene.add(new THREE.HemisphereLight(0x9aa9cf,0x241a27,1.2));
+  const moon=new THREE.DirectionalLight(0xffdca0,1.6);moon.position.set(-12,24,8);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);scene.add(moon);
+  const materials={
+   stone:new THREE.MeshStandardMaterial({color:0x55515d,roughness:.92}),
+   dark:new THREE.MeshStandardMaterial({color:0x292633,roughness:.9}),
+   floor:new THREE.MeshStandardMaterial({color:0x403744,roughness:.82}),
+   wood:new THREE.MeshStandardMaterial({color:0x573b2c,roughness:.75}),
+   gold:new THREE.MeshStandardMaterial({color:0xb38b49,metalness:.55,roughness:.4}),
+   glass:new THREE.MeshStandardMaterial({color:0x8c9cbd,emissive:0x293c67,emissiveIntensity:.5}),
+   marker:new THREE.MeshStandardMaterial({color:0xe5bd69,emissive:0x9b671d,emissiveIntensity:1.8})
+  };
+  const boxGeo=new THREE.BoxGeometry(1,1,1);
+  const colliders=[];
+  function box(x,y,z,w,h,d,mat,collide=true){
+   const m=new THREE.Mesh(boxGeo,mat);m.position.set(x,y,z);m.scale.set(w,h,d);m.castShadow=true;m.receiveShadow=true;scene.add(m);
+   if(collide)colliders.push({x,z,w,d});return m;
+  }
+  function wall(x,z,w,d,h=5){return box(x,h/2,z,w,h,d,materials.stone,true)}
+  function floor(x,z,w,d){box(x,-.16,z,w,.3,d,materials.floor,false)}
+  function pillar(x,z){box(x,2.5,z,.65,5,.65,materials.dark);box(x,5.12,z,.95,.35,.95,materials.gold,false)}
+  // Main Grand Hall, fully enclosed with open doorways into connected wings.
+  floor(0,0,22,20);
+  wall(-11,-7,.7,6);wall(-11,7,.7,6);wall(11,-7,.7,6);wall(11,7,.7,6);
+  wall(-7,-10,8,.7);wall(7,-10,8,.7);wall(-7,10,8,.7);wall(7,10,8,.7);
+  // West library wing and corridor opening.
+  floor(-21,0,18,16);wall(-30,0,.7,16);wall(-21,-8,18,.7);wall(-21,8,18,.7);
+  wall(-12,-6,.7,4);wall(-12,6,.7,4);
+  // East potions classroom.
+  floor(21,0,18,16);wall(30,0,.7,16);wall(21,-8,18,.7);wall(21,8,18,.7);
+  wall(12,-6,.7,4);wall(12,6,.7,4);
+  // North corridor leading to the courtyard.
+  floor(0,-20,12,20);wall(-6,-20,.7,20);wall(6,-20,.7,20);wall(0,-30,12,.7);
+  wall(-4,-10,4,.7);wall(4,-10,4,.7);
+  // South tower and courtyard wing.
+  floor(0,19,12,18);wall(-6,19,.7,18);wall(6,19,.7,18);wall(0,28,12,.7);
+  wall(-4,10,4,.7);wall(4,10,4,.7);
+  // Arches, ribbed ceilings and gothic window frames.
+  for(let z=-7;z<=7;z+=7){pillar(-9.7,z);pillar(9.7,z)}
+  for(let x=-8;x<=8;x+=4){box(x,5.15,-9.5,2.4,.35,.45,materials.dark,false);box(x,5.15,9.5,2.4,.35,.45,materials.dark,false)}
+  for(const x of [-30,30])for(let z=-5;z<=5;z+=5){box(x+(x<0?.4:-.4),3,z,.15,3,.2,materials.glass,false)}
+  // Bookshelves in the library.
+  for(let z=-5;z<=5;z+=3){box(-26,1.8,z,1,3.6,5,materials.wood);for(let y=.8;y<3.2;y+=.75)box(-25.45,y,z,.08,.09,4.8,materials.gold,false)}
+  // Potions tables and glowing cauldrons.
+  for(let x=16;x<=26;x+=5){box(x,.65,-2,3,1.2,2,materials.wood);const pot=new THREE.Mesh(new THREE.CylinderGeometry(.55,.7,.8,16),materials.dark);pot.position.set(x,1.45,-2);pot.castShadow=true;scene.add(pot);const glow=new THREE.PointLight(0x70a8a2,1.1,5);glow.position.set(x,2,-2);scene.add(glow)}
+  // Great Hall long tables and floating candles.
+  for(const x of [-6,-2,2,6]){box(x,.7,0,1.2,1.1,12,materials.wood);for(let z=-5;z<=5;z+=2.5){const candle=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,.65,8),materials.gold);candle.position.set(x,.65+3.8,z);scene.add(candle);const flame=new THREE.PointLight(0xffc36a,.55,5);flame.position.set(x,4.9,z);scene.add(flame)}}
+  // Banners, wall torches and decorative stone ribs.
+  const bannerColors=[0x8c3036,0x2c6a57,0x304f85,0xb18a38];
+  for(let i=0;i<4;i++){const b=new THREE.Mesh(new THREE.PlaneGeometry(1.6,3.4),new THREE.MeshStandardMaterial({color:bannerColors[i],side:THREE.DoubleSide}));b.position.set(-10.55,3.1,-7+i*4.5);scene.add(b)}
+  for(const [x,z] of [[-10,-8],[10,-8],[-10,8],[10,8],[-29,-7],[29,-7]]){const l=new THREE.PointLight(0xff9b48,1.5,9);l.position.set(x,3,z);scene.add(l);const torch=new THREE.Mesh(new THREE.ConeGeometry(.16,.55,8),materials.gold);torch.position.set(x,3.2,z);scene.add(torch)}
+  // Interactive portals/points in the rooms.
+  const interactables=[
+   {name:'Great Hall',desc:'The enchanted ceiling mirrors the sky above. The four house tables are waiting for their students.',x:0,z:0},
+   {name:'Library',desc:'Thousands of books line the shelves. A restricted section lies beyond the far bookcase.',x:-23,z:0},
+   {name:'Potions Classroom',desc:'Cauldrons bubble softly. Professor Snape would expect exact measurements.',x:22,z:0},
+   {name:'North Courtyard',desc:'Cold air drifts through the open courtyard. The castle towers rise above you.',x:0,z:-24},
+   {name:'Astronomy Tower',desc:'A narrow stair leads toward the stars. The night sky is unusually clear tonight.',x:0,z:24}
+  ];
+  const markers=[];
+  for(const p of interactables){const orb=new THREE.Mesh(new THREE.SphereGeometry(.42,18,14),materials.marker);orb.position.set(p.x,1.5,p.z);scene.add(orb);const light=new THREE.PointLight(0xe7b65b,1.6,7);light.position.copy(orb.position);scene.add(light);markers.push({mesh:orb,data:p})}
+  // Decorative windows show the weather and day/night palette.
+  const skybox=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:0x121a30,side:THREE.BackSide}));skybox.scale.set(120,80,120);skybox.position.y=20;scene.add(skybox);
+  let yaw=0,pitch=0,locked=false,keys={},last=performance.now(),near=null,weather='clear',time='day',rain=null;
+  const player={x:0,z:5};
+  function setCamera(){camera.position.set(player.x,1.65,player.z);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch}
+  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+  new ResizeObserver(resize).observe(canvas);resize();
+  function requestLock(){canvas.requestPointerLock?.()}
+  startBtn.onclick=requestLock;overlayBtn.onclick=requestLock;exitBtn.onclick=()=>document.exitPointerLock?.();
+  canvas.addEventListener('click',()=>{if(!locked)requestLock()});
+  document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===canvas;overlay.classList.toggle('hidden',locked);if(!locked)overlay.classList.remove('hidden')});
+  let fpSens=+(localStorage.getItem('ww_fp_sens')||1),fpInv=localStorage.getItem('ww_fp_inv')==='1',fpDrag=null;
+  const fpSensEl=document.getElementById('fpSens'),fpInvEl=document.getElementById('fpInvert');
+  if(fpSensEl){fpSensEl.value=fpSens;fpSensEl.oninput=()=>{fpSens=+fpSensEl.value;localStorage.setItem('ww_fp_sens',fpSens)}}
+  if(fpInvEl){fpInvEl.checked=fpInv;fpInvEl.onchange=()=>{fpInv=fpInvEl.checked;localStorage.setItem('ww_fp_inv',fpInv?'1':'0')}}
+  function fpLook(dx,dy){yaw-=dx*.0022*fpSens;pitch-=(fpInv?-1:1)*dy*.0022*fpSens;pitch=Math.max(-1.35,Math.min(1.35,pitch))}
+  document.addEventListener('mousemove',e=>{if(locked)fpLook(e.movementX,e.movementY)});
+  canvas.style.touchAction='none';
+  canvas.addEventListener('pointerdown',e=>{if(!locked)fpDrag={x:e.clientX,y:e.clientY}});
+  window.addEventListener('pointermove',e=>{if(fpDrag&&!locked){fpLook(e.clientX-fpDrag.x,e.clientY-fpDrag.y);fpDrag={x:e.clientX,y:e.clientY}}});
+  window.addEventListener('pointerup',()=>fpDrag=null);
+  document.getElementById('fpRecenter').onclick=()=>{player.x=0;player.z=5;yaw=0;pitch=0};
+  document.querySelectorAll('#fpTouch [data-k]').forEach(b=>{const k=b.dataset.k;if(!k)return;const up=()=>{keys[k]=false};b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;if(k==='KeyE')document.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyE'}))});b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up)});
+  document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE'&&near){window.fpHasExplored=true;hint.textContent=near.data.name+': '+near.data.desc;window.dispatchEvent(new CustomEvent('ww-explored',{detail:near.data.name}));if(window.WWAPI?.toast)window.WWAPI.toast('Location discovered: '+near.data.name);}});
+  document.addEventListener('keyup',e=>keys[e.code]=false);
+  window.addEventListener('blur',()=>{keys={};fpDrag=null});
+  function blocked(x,z){for(const c of colliders){const px=Math.max(c.x-c.w/2-.35,Math.min(x,c.x+c.w/2+.35));const pz=Math.max(c.z-c.d/2-.35,Math.min(z,c.z+c.d/2+.35));if((x-px)**2+(z-pz)**2<.35**2)return true}return false}
+  function setAtmosphere(t,w){
+   time=t;weather=w;
+   const palette=t==='night'?{bg:0x090d1c,fog:0x111827,light:.35,moon:0x758acb}:{bg:t==='sunset'?0x3b2530:0x171523,fog:t==='sunset'?0x49303a:0x171523,light:t==='sunset'?.8:1.2,moon:t==='sunset'?0xff9e5c:0xffdca0};
+   scene.background.setHex(palette.bg);scene.fog.color.setHex(palette.fog);moon.intensity=palette.light;moon.color.setHex(palette.moon);
+   if(rain){scene.remove(rain);rain.geometry.dispose();rain.material.dispose();rain=null}
+   if(w==='fog')scene.fog=new THREE.Fog(palette.fog,8,36);else scene.fog=new THREE.Fog(palette.fog,24,95);
+   if(w==='rain'||w==='snow'){const count=900,positions=new Float32Array(count*3);for(let i=0;i<count;i++){positions[i*3]=(Math.random()-.5)*75;positions[i*3+1]=Math.random()*24;positions[i*3+2]=(Math.random()-.5)*75}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(positions,3));rain=new THREE.Points(geo,new THREE.PointsMaterial({color:w==='snow'?0xe6efff:0x9fb4d6,size:w==='snow'?.11:.045,transparent:true,opacity:.75}));scene.add(rain)}
+  }
+  window.addEventListener('ww-world-settings',e=>setAtmosphere(e.detail.time,e.detail.weather));
+  const savedWorld=JSON.parse(localStorage.getItem('ww2')||'{}');setAtmosphere(savedWorld.worldTime||'day',savedWorld.worldWeather||'clear');
+  function animate(now){
+   requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000);last=now;
+   if(locked){
+    const speed=(keys.ShiftLeft||keys.ShiftRight)?8:4.5;
+    const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
+    const side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+    const dx=(Math.sin(yaw)*forward+Math.cos(yaw)*side)*speed*dt;
+    const dz=(-Math.cos(yaw)*forward+Math.sin(yaw)*side)*speed*dt;
+    if(!blocked(player.x+dx,player.z))player.x+=dx;if(!blocked(player.x,player.z+dz))player.z+=dz;
+   }
+   setCamera();
+   markers.forEach(m=>{m.mesh.position.y=1.45+Math.sin(now*.0018+m.data.x)*.16;m.mesh.rotation.y+=dt*.8});
+   near=null;let best=2.5;for(const m of markers){const d=Math.hypot(player.x-m.data.x,player.z-m.data.z);if(d<best){best=d;near=m}}
+   hint.textContent=near?'Press E to explore '+near.data.name:'WASD walk · Mouse or drag to look · E interact · Esc releases mouse';
+   hud.textContent=`HOGWARTS · ${near?.data.name||'EXPLORATION'} · ${time.toUpperCase()} · ${weather.toUpperCase()}`;
+   if(rain){const a=rain.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)-(weather==='snow'?dt*1.3:dt*12);if(y<0)y=24;a.setY(i,y)}a.needsUpdate=true}
+   renderer.render(scene,camera);
+  }
+  window.fpHasExplored=false;requestAnimationFrame(animate);
+ }catch(err){console.error('First-person Hogwarts failed:',err);document.getElementById('fpOverlay').innerHTML=`<div class="fp-card"><h3>3D scene could not start</h3><p class="v5-muted">Check your internet connection and WebGL support. Open this file using Chrome or VS Code Live Server.</p><small>${String(err.message||err)}</small></div>`}
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+<script>
+(function(){
+ const modal=document.getElementById('tutorialModal');
+ if(!modal)return;
+ const steps=[
+  ['WELCOME · 1 OF 5','Welcome to the Wizarding World','Use the Main Menu to open every activity separately. Your progress is saved in this browser.'],
+  ['EXPLORE · 2 OF 5','Walk through Hogwarts','Open Explore Hogwarts. Press Enter Hogwarts, use WASD to walk, move your mouse to look, Shift to run and E near glowing markers to discover places. Press Esc to release your mouse.'],
+  ['YOUR STUDENT · 3 OF 5','Create your student identity','Set up your Student Passport, discover your Patronus, choose a wand and adopt a magical companion. You can revisit these sections whenever you like.'],
+  ['LEARN & PLAY · 4 OF 5','Lessons, duels and quests','Visit classes, practise spells, play the arcade and Quidditch, then complete story missions to earn house points.'],
+  ['YOUR WORLD · 5 OF 5','Make Hogwarts yours','Change the weather and time, check Owl Post and achievements, and challenge rival houses. Use Tutorial / Help in the top menu whenever you need this guide again.']
+ ];
+ let step=0;
+ const title=document.getElementById('tutorialTitle'),text=document.getElementById('tutorialText'),
+ label=document.getElementById('tutorialStepLabel'),bar=document.getElementById('tutorialProgressBar'),
+ next=document.getElementById('tutorialNext');
+ function render(){
+  const s=steps[step];label.textContent=s[0];title.textContent=s[1];text.textContent=s[2];
+  bar.style.width=((step+1)/steps.length*100)+'%';
+  next.textContent=step===steps.length-1?'Finish ✓':'Next →';
+ }
+ function close(){
+  modal.hidden=true;
+  try{localStorage.setItem('ww_v5_tutorial_seen','1')}catch(e){}
+ }
+ function open(){step=0;render();modal.hidden=false}
+ next.addEventListener('click',()=>{if(step<steps.length-1){step++;render()}else close()});
+ document.getElementById('tutorialSkip').addEventListener('click',close);
+ document.getElementById('openTutorial').addEventListener('click',open);
+ document.getElementById('hubTutorial').addEventListener('click',open);
+ modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close()});
+ let seen=false;try{seen=localStorage.getItem('ww_v5_tutorial_seen')==='1'}catch(e){}
+ if(!seen)open();
+})();
+</script>
+
+
+<section class="section" id="platform9"><div class="head"><div class="eyebrow">Nine and three-quarters</div><h2>Platform 9¾ Gateway</h2><p>Board the Hogwarts Express.</p></div><div class="panel" style="text-align:center"><div class="stage" style="height:110px;overflow:hidden;justify-content:start"><div id="wwTrain" style="position:absolute;left:-180px;font-size:44px;transition:left 3s linear">🚂💨</div></div><div class="result show" id="wwTrainMsg">Press the button to board the train.</div><button class="btn" id="wwBoard">Board the train</button> <a class="btn alt" href="#letter">Continue to the letter</a></div></section>
+
+<section class="section" id="diagon"><div class="head"><div class="eyebrow">Earn and spend</div><h2>Diagon Alley Shop</h2><p>Spend your house points on school supplies.</p></div><div class="panel"><p class="muted">Points available: <b id="wwShopPts"></b></p><div class="three" id="wwShop"></div><div class="result" id="wwShopMsg"></div></div></section>
+
+<section class="section" id="hogsmeade"><div class="head"><div class="eyebrow">A weekend in the village</div><h2>Hogsmeade Visits</h2><p>Visit a shop, buy a treat and hear what the locals have to say.</p></div><div class="panel"><div class="three" id="wwVisits"></div><div class="result" id="wwVisitMsg"></div></div></section>
+
+<section class="section" id="frogs"><div class="head"><div class="eyebrow">Collect them all</div><h2>Chocolate Frog Cards</h2><p>Open a pack for 10 points and unlock wizard and witch cards.</p></div><div class="panel"><button class="btn" id="wwPack">Open a pack (10 pts)</button><div class="result" id="wwPackMsg"></div><div class="four" id="wwAlbum" style="margin-top:14px"></div></div></section>
+
+<section class="section" id="potions"><div class="head"><div class="eyebrow">Careful with the cauldron</div><h2>Potions Lab</h2><p>Add the ingredients in the correct order. A wrong step restarts the brew.</p></div><div class="panel"><p class="muted">Steps: <b id="wwPotStep">0</b> of 4 complete</p><div class="potion-buttons" id="wwPotBtns"></div><div class="result" id="wwPotMsg"></div><button class="v5-btn alt" id="wwPotReset" style="margin-top:12px">Restart brew</button></div></section>
+
+<section class="section" id="herbology"><div class="head"><div class="eyebrow">Grow and harvest</div><h2>Herbology Garden</h2><p>Plant, water and harvest. Each harvest earns 5 points.</p></div><div class="panel"><div class="three" id="wwPlots"></div></div></section>
+
+<section class="section" id="triwizard"><div class="head"><div class="eyebrow">Three tasks, one champion</div><h2>Triwizard Tournament</h2><p>Answer three challenges. Each correct answer is worth 5 points.</p></div><div class="panel"><div id="wwTri"></div><div class="result" id="wwTriMsg"></div></div></section>
+
+<section class="section" id="marauder"><div class="head"><div class="eyebrow">Mischief managed</div><h2>Marauder's Map</h2><p>Rooms unlock as your points grow. Select an open room to see where you stand.</p></div><div class="panel"><div class="roomgrid" id="wwRooms"></div><div class="result" id="wwRoomMsg"></div></div></section>
+
+<section class="section" id="forest"><div class="head"><div class="eyebrow">Night falls on the forest</div><h2>Forbidden Forest Mode</h2><p>Venture in and face a creature. You may gain or lose points.</p></div><div class="panel"><button class="btn" id="wwForest">Venture in</button><div class="result" id="wwForestMsg"></div></div></section>
+
+<section class="section" id="resort"><div class="head"><div class="eyebrow">Once a day</div><h2>Sorting Hat Re-Sort</h2><p>The Hat may place you in a new house. You can try once per day.</p></div><div class="panel"><button class="btn" id="wwResort">Ask the Hat</button><div class="result" id="wwResortMsg"></div></div></section>
+
+<section class="section" id="saves"><div class="head"><div class="eyebrow">Your progress, your choice</div><h2>Progress Save & Reset</h2><p>Export your progress as text, import it on another browser, or start fresh.</p></div><div class="panel"><textarea class="field" id="wwSaveBox" rows="6" placeholder="Export creates a save code here. Paste a save code here to import it."></textarea><button class="v5-btn" id="wwExport">Export</button> <button class="v5-btn" id="wwImport">Import</button> <button class="v5-btn alt" id="wwReset">Reset all progress</button><div class="result" id="wwSaveMsg"></div></div></section>
+
+<script>
+function wwExt(){state.ext=state.ext||{};return state.ext}
+function wwSave(){localStorage.setItem('ww2',JSON.stringify(state))}
+let wwMuted=localStorage.getItem('ww_mute')==='1';
+function wwChime(f=880){if(wwMuted)return;try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.4);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.4)}catch(e){}}
+function wwMsg(id,t){const el=document.getElementById(id);el.textContent=t;el.classList.add('show')}
+function wwPts(){document.querySelectorAll('#wwShopPts').forEach(el=>el.textContent=state.points)}
+function wwEarn(n){state.points+=n;wwSave();wwPts();wwChime()}
+
+// Platform 9¾
+document.getElementById('wwBoard').onclick=()=>{const t=document.getElementById('wwTrain');t.style.left='calc(100% - 60px)';wwChime(523);setTimeout(()=>wwMsg('wwTrainMsg','Arrived at Hogwarts. Your letter awaits.'),3000)};
+
+// Diagon Alley
+const wwItems=[['Robes',30],['Sweets',10],['School supplies',20]];
+function wwRenderShop(){wwPts();document.getElementById('wwShop').innerHTML=wwItems.map(([n,p],i)=>`<div class="tile"><h3>${n}</h3><p class="muted">${p} points</p><button class="btn" data-i="${i}">Buy</button></div>`).join('')}
+document.getElementById('wwShop').onclick=e=>{const b=e.target.closest('button');if(!b)return;const [n,p]=wwItems[b.dataset.i];if(state.points<p){wwMsg('wwShopMsg','Not enough points for '+n+'.');return}state.points-=p;const x=wwExt();x.shop=x.shop||{};x.shop[n]=(x.shop[n]||0)+1;wwSave();wwRenderShop();wwMsg('wwShopMsg','Bought '+n+'. You now own '+x.shop[n]+'.');wwChime()};
+
+// Hogsmeade
+const wwVisitList=[['The Three Broomsticks','Butterbeer, 5 points','"Lovely day for a butterbeer, isn\'t it?"'],['Honeydukes','Sweets, 5 points','"Try the chocolate frogs, they\'re new in."'],['Zonko\'s','Joke items, 5 points','"Careful, the Dungbombs are very popular today."']];
+document.getElementById('wwVisits').innerHTML=wwVisitList.map(([n,c],i)=>`<div class="tile"><h3>${n}</h3><p class="muted">${c}</p><button class="btn" data-i="${i}">Visit</button></div>`).join('');
+document.getElementById('wwVisits').onclick=e=>{const b=e.target.closest('button');if(!b)return;const [n,c,q]=wwVisitList[b.dataset.i];if(state.points<5){wwMsg('wwVisitMsg','You need 5 points to spend in '+n+'.');return}state.points-=5;wwSave();wwPts();wwMsg('wwVisitMsg',n+': '+q);wwChime()};
+
+// Chocolate Frogs
+const wwFrogList=['Albus Dumbledore','Hermione Granger','Harry Potter','Luna Lovegood','Severus Snape','Minerva McGonagall'];
+function wwRenderAlbum(){const got=wwExt().frogs||[];document.getElementById('wwAlbum').innerHTML=wwFrogList.map(f=>`<div class="creature ${got.includes(f)?'open':''}"><div class="emoji">${got.includes(f)?'🐸':'❔'}</div><h4>${got.includes(f)?f:'Locked'}</h4></div>`).join('')}
+document.getElementById('wwPack').onclick=()=>{if(state.points<10){wwMsg('wwPackMsg','You need 10 points for a pack.');return}state.points-=10;const x=wwExt();x.frogs=x.frogs||[];const f=wwFrogList[Math.floor(Math.random()*wwFrogList.length)];const isNew=!x.frogs.includes(f);if(isNew)x.frogs.push(f);wwSave();wwPts();wwRenderAlbum();wwMsg('wwPackMsg',isNew?'New card: '+f+'!':'Duplicate: '+f+'. Keep looking!');wwChime(660)};
+
+// Potions Lab
+const wwRecipe=['Bundle of nettles','Powdered moonstone','Three stirs','Simmer'];
+let wwPotStep=0;
+function wwRenderPot(){document.getElementById('wwPotStep').textContent=wwPotStep;const order=[...wwRecipe].sort((a,b)=>a.localeCompare(b));document.getElementById('wwPotBtns').innerHTML=order.map(n=>`<button class="choice" data-n="${n}">${n}</button>`).join('')}
+document.getElementById('wwPotBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.n===wwRecipe[wwPotStep]){wwPotStep++;wwRenderPot();if(wwPotStep===wwRecipe.length){wwEarn(15);wwMsg('wwPotMsg','Perfect brew! +15 points.')}}else{wwPotStep=0;wwRenderPot();wwMsg('wwPotMsg','Wrong ingredient. The brew has been restarted.')}};
+document.getElementById('wwPotReset').onclick=()=>{wwPotStep=0;wwRenderPot()};
+wwRenderPot();
+
+// Herbology
+const wwStages=['Empty','Planted','Watered','Ready to harvest'];
+const wwPlants=['Mandrake','Bubotuber','Fluxweed'];
+function wwRenderPlots(){const g=wwExt().garden=wwExt().garden||[0,0,0];document.getElementById('wwPlots').innerHTML=wwPlants.map((p,i)=>{const s=g[i];const act=['Plant','Water','Harvest'][s]||'';return `<div class="tile"><h3>${p}</h3><p class="muted">${wwStages[s]}</p>${act?`<button class="btn" data-i="${i}" data-s="${s}">${act}</button>`:'<span class="muted">Harvested</span>'}</div>`}).join('')}
+document.getElementById('wwPlots').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,g=wwExt().garden;if(g[i]===3){wwEarn(5)}g[i]=g[i]===3?0:g[i]+1;if(g[i]===0){}wwSave();wwRenderPlots()};
+wwRenderPlots();
+
+// Triwizard
+const wwTasks=[['Dragon egg: which spell calls a Summoning charm?',['Accio','Lumos'],0],['Lake task: which charm lets you breathe underwater?',['Bubble-Head Charm','Protego'],0],['Maze task: which spell reveals hidden paths?',['Point Me','Expelliarmus'],0]];
+let wwTriStep=0,wwTriScore=0;
+function wwRenderTri(){const el=document.getElementById('wwTri');if(wwTriStep>=wwTasks.length){el.innerHTML=`<p>Final score: <b>${wwTriScore}</b> of ${wwTasks.length}</p><button class="btn" id="wwTriAgain">Compete again</button>`;document.getElementById('wwTriAgain').onclick=()=>{wwTriStep=0;wwTriScore=0;wwRenderTri()};return}const [q,opts]=wwTasks[wwTriStep];el.innerHTML=`<p>Task ${wwTriStep+1}: ${q}</p>`+opts.map((o,i)=>`<button class="choice" data-i="${i}">${o}</button>`).join('')}
+document.getElementById('wwTri').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const ok=+b.dataset.i===wwTasks[wwTriStep][2];if(ok){wwTriScore++;wwEarn(5)}wwMsg('wwTriMsg',ok?'Correct!':'Not quite.');wwTriStep++;wwRenderTri()};
+wwRenderTri();
+
+// Marauder's Map
+const wwRoomList=[['Great Hall',0],['Library',20],['Room of Requirement',50],['Restricted Section',100]];
+function wwRenderRooms(){document.getElementById('wwRooms').innerHTML=wwRoomList.map(([n,t],i)=>{const open=state.points>=t;return `<button class="room ${open?'active':''}" data-i="${i}">${open?'🗺️ '+n:'🔒 Locked ('+t+' pts)'}</button>`}).join('')}
+document.getElementById('wwRooms').onclick=e=>{const b=e.target.closest('button');if(!b)return;const [n,t]=wwRoomList[b.dataset.i];wwMsg('wwRoomMsg',state.points>=t?'The map shows you are near the '+n+'. The room is open.':'The map is hidden. Earn '+t+' points to open the '+n+'.')};
+wwRenderRooms();
+
+// Forbidden Forest
+const wwCreatures=[['Acromantula',-5,'You escaped the spiders, but lost 5 points.'],['Centaur',10,'The centaur shares wisdom. +10 points.'],['Thestral',5,'A thestral guides you back. +5 points.']];
+document.getElementById('wwForest').onclick=()=>{const [n,p,t]=wwCreatures[Math.floor(Math.random()*wwCreatures.length)];state.points=Math.max(0,state.points+p);wwSave();wwPts();wwMsg('wwForestMsg','You met a '+n+'. '+t);wwChime(p>0?660:220)};
+
+// Sorting Hat Re-Sort
+const wwHouses=['Gryffindor','Hufflepuff','Ravenclaw','Slytherin'];
+document.getElementById('wwResort').onclick=()=>{const x=wwExt(),today=new Date().toDateString();if(x.resortDay===today){wwMsg('wwResortMsg','The Hat has already spoken today. Come back tomorrow.');return}const h=wwHouses[Math.floor(Math.random()*4)];state.house=h;x.resortDay=today;wwSave();wwMsg('wwResortMsg','The Hat places you in '+h+'!');wwChime(784)};
+
+// Progress Save & Reset
+function wwSaveMsg(t){wwMsg('wwSaveMsg',t)}
+document.getElementById('wwExport').onclick=()=>{const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ww'))d[k]=localStorage.getItem(k)}document.getElementById('wwSaveBox').value=btoa(unescape(encodeURIComponent(JSON.stringify(d))));wwSaveMsg('Save code created. Copy it to keep your progress.')};
+document.getElementById('wwImport').onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('wwSaveBox').value.trim()))));Object.entries(d).forEach(([k,v])=>localStorage.setItem(k,v));location.reload()}catch(e){wwSaveMsg('That save code could not be read.')}};
+document.getElementById('wwReset').onclick=function(){if(this.dataset.armed){for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k.startsWith('ww'))localStorage.removeItem(k)}location.reload()}else{this.dataset.armed=1;this.textContent='Click again to confirm reset';wwSaveMsg('This erases all progress in this browser.')}};
+
+// Sound toggle and search
+function wwSoundLabel(){document.getElementById('wwSound').textContent=wwMuted?'🔇 Sound off':'🔊 Sound on'}
+document.getElementById('wwSound').onclick=()=>{wwMuted=!wwMuted;localStorage.setItem('ww_mute',wwMuted?'1':'0');wwSoundLabel();wwChime()};
+wwSoundLabel();
+const wwSearch=document.getElementById('wwSearch');
+wwSearch.addEventListener('input',()=>{const q=wwSearch.value.trim().toLowerCase();document.querySelectorAll('.hub-card').forEach(c=>c.style.display=(!q||c.textContent.toLowerCase().includes(q))?'':'none');document.querySelectorAll('.hub-group').forEach(g=>g.style.display=[...g.querySelectorAll('.hub-card')].some(c=>c.style.display!=='none')?'':'none')});
+wwSearch.addEventListener('keydown',e=>{if(e.key==='Enter'){const c=[...document.querySelectorAll('.hub-card')].find(c=>c.style.display!=='none');if(c){c.click();wwSearch.value='';wwSearch.dispatchEvent(new Event('input'))}}});
+</script>
+
+<script>
+// ---- Account system: email verification, password rules, session history ----
+// Paste your Apps Script web app URL here (see setup notes). Leave empty to test in demo mode.
+const WW_API_URL='https://script.google.com/macros/s/AKfycbyMO25wsZiNcXnDAr-sXwYWdQnbU5tSWvBa34QXrKwXBeOCO4BMhJkHlmu_oEJC9ORW/exec';
+const WW_DEMO=!WW_API_URL;
+const acctGate=document.getElementById('wwAuth');
+const $a=id=>document.getElementById(id);
+let flow={mode:'signup'},pendingCode=null,attempts=0,resendTimer=null;
+function authUsers(){try{return JSON.parse(localStorage.getItem('hogacct_users')||'{}')}catch(e){return{}}}
+function saveUsers(u){localStorage.setItem('hogacct_users',JSON.stringify(u))}
+function authUid(){return crypto.randomUUID?crypto.randomUUID():'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+async function authHash(t){const data=new TextEncoder().encode('hog-salt:'+t);if(crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=0;for(const c of data)h=(h*31+c)>>>0;return 'x'+h}
+function emailOk(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)}
+function showView(v){document.querySelectorAll('#wwAuth [data-view]').forEach(el=>el.hidden=el.dataset.view!==v)}
+function pwScore(p){let s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;return Math.min(4,s)}
+function pwOk(p){return p.length>=8&&/[A-Za-z]/.test(p)&&/\d/.test(p)}
+async function api(body){const r=await fetch(WW_API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)});return r.json()}
+async function sendCode(email){if(WW_DEMO){pendingCode=String(100000+Math.floor(Math.random()*900000));return{ok:true,demo:pendingCode}}try{const r=await api({action:'code',email});return{ok:!!r.ok}}catch(e){return{ok:false}}}
+async function checkCode(email,code){if(WW_DEMO)return code===pendingCode;try{const r=await api({action:'verify',email,code});return !!r.ok}catch(e){return false}}
+function startCooldown(){let t=60;const b=$a('cResend');b.disabled=true;clearInterval(resendTimer);resendTimer=setInterval(()=>{t--;b.textContent=t>0?`Resend in ${t}s`:'Resend code';if(t<=0){clearInterval(resendTimer);b.disabled=false}},1000);b.textContent=`Resend in ${t}s`}
+async function startCode(email,err){const r=await sendCode(email);if(!r.ok){err.textContent='We could not send the code. Please try again.';return false}attempts=0;$a('cCode').value='';$a('cErr').textContent='';$a('cText').textContent=WW_DEMO?`Demo mode: email is not connected yet. Your code is ${r.demo}.`:`We sent a 6-digit code to ${email}. It expires in 10 minutes.`;showView('code');startCooldown();return true}
+function authUnlock(email){localStorage.setItem('hogacct_session',email);wwStartSession(email);acctGate.hidden=true;['lPass','sPass','sPass2','nPass','nPass2'].forEach(i=>$a(i).value='')}
+function wwStartSession(email){if(!localStorage.getItem('hogacct_cur'))localStorage.setItem('hogacct_cur',JSON.stringify({email,loginAt:new Date().toISOString(),pages:[]}))}
+function wwTrack(h){try{const cur=JSON.parse(localStorage.getItem('hogacct_cur')||'null');if(!cur||!h||h==='#')return;cur.pages.push({page:h,at:new Date().toISOString()});localStorage.setItem('hogacct_cur',JSON.stringify(cur))}catch(e){}}
+function authEnd(){try{const cur=JSON.parse(localStorage.getItem('hogacct_cur')||'null');const users=authUsers();if(cur&&users[cur.email]){const u=users[cur.email];u.id=u.id||authUid();u.sessions=(u.sessions||[]).concat([{loginAt:cur.loginAt,logoutAt:new Date().toISOString(),pages:cur.pages}]);saveUsers(users)}}catch(e){}localStorage.removeItem('hogacct_cur');localStorage.removeItem('hogacct_session')}
+
+// Sign up: validate, then email a code
+$a('sGo').onclick=async()=>{
+ const e=$a('sEmail').value.trim().toLowerCase(),n=$a('sName').value.trim(),p=$a('sPass').value,err=$a('sErr');
+ if(!emailOk(e)){err.textContent='Enter a valid email address.';return}
+ if(!/^[A-Za-z0-9 _-]{3,20}$/.test(n)){err.textContent='Character name must be 3-20 letters, numbers, spaces, _ or -.';return}
+ if(!pwOk(p)){err.textContent='Password needs 8+ characters, with a letter and a number.';return}
+ if(p!==$a('sPass2').value){err.textContent='Passwords do not match.';return}
+ if(!$a('sTerms').checked){err.textContent='Please accept the house rules to continue.';return}
+ if(authUsers()[e]){err.textContent='An account with this email already exists. Try logging in.';return}
+ flow={mode:'signup',email:e,name:n,pw:p};
+ $a('sGo').disabled=true;await startCode(e,err);$a('sGo').disabled=false;
+};
+$a('sPass').addEventListener('input',()=>{const s=pwScore(this?.value||$a('sPass').value);const v=$a('sPass').value;const sc=pwScore(v);$a('sMeter').style.width=(sc*25)+'%';$a('sMeter').style.background=sc<2?'#c87962':sc<4?'#d5b36a':'#9bba83';$a('sHint').textContent=v?['Too weak','Weak','Fair','Good','Strong'][sc]:'Use 8+ characters with a letter and a number.'});
+
+// Log in
+$a('lGo').onclick=async()=>{
+ const e=$a('lEmail').value.trim().toLowerCase(),p=$a('lPass').value,err=$a('lErr'),u=authUsers();
+ if(!emailOk(e)){err.textContent='Enter a valid email address.';return}
+ if(!u[e]||u[e].h!==await authHash(p)){err.textContent='Email or password is incorrect.';return}
+ if(!u[e].id){u[e].id=authUid();saveUsers(u)}
+ authUnlock(e);
+};
+
+// Verify code (signup or password reset)
+$a('cGo').onclick=async()=>{
+ const code=$a('cCode').value.trim(),err=$a('cErr');
+ if(attempts>=5){err.textContent='Too many attempts. Please request a new code.';return}
+ if(!(await checkCode(flow.email,code))){attempts++;err.textContent=`Incorrect code. ${Math.max(0,5-attempts)} attempts left.`;return}
+ if(flow.mode==='reset'){showView('newpass');return}
+ const users=authUsers();
+ if(users[flow.email]){err.textContent='This email is already registered.';return}
+ users[flow.email]={id:authUid(),h:await authHash(flow.pw),name:flow.name,email:flow.email,created:new Date().toISOString(),sessions:[]};
+ saveUsers(users);
+ if(!WW_DEMO)api({action:'newuser',id:users[flow.email].id,email:flow.email,character:flow.name,created:new Date().toISOString(),timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,language:navigator.language}).catch(()=>{});
+ flow.pw='';authUnlock(flow.email);
+};
+$a('cBack').onclick=()=>showView(flow.mode==='reset'?'forgot':'signup');
+$a('cResend').onclick=()=>startCode(flow.email,$a('cErr'));
+
+// Forgot password
+$a('fGo').onclick=async()=>{
+ const e=$a('fEmail').value.trim().toLowerCase(),err=$a('fErr');
+ if(!emailOk(e)){err.textContent='Enter a valid email address.';return}
+ if(!authUsers()[e]){err.textContent='If an account exists for this email, a code has been sent.';return}
+ flow={mode:'reset',email:e};
+ await startCode(e,err);
+};
+$a('nGo').onclick=async()=>{
+ const p=$a('nPass').value,err=$a('nErr');
+ if(!pwOk(p)){err.textContent='Password needs 8+ characters, with a letter and a number.';return}
+ if(p!==$a('nPass2').value){err.textContent='Passwords do not match.';return}
+ const users=authUsers();if(!users[flow.email])return;
+ users[flow.email].h=await authHash(p);saveUsers(users);
+ showView('login');$a('lEmail').value=flow.email;$a('lErr').textContent='Password updated. Please log in.';$a('lErr').style.color='#9bba83';
+};
+
+// Shared
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{showView(b.dataset.go);document.querySelectorAll('.auth-err').forEach(x=>x.textContent='')});
+document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=$a(b.dataset.eye);i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'Show':'Hide'});
+$a('authOut').onclick=()=>{authEnd();location.reload()};
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(a)wwTrack(a.getAttribute('href'))});
+window.addEventListener('hashchange',()=>wwTrack('#'+location.hash.slice(1)));
+showView('signup');
+{const sess=localStorage.getItem('hogacct_session');if(!sess||!authUsers()[sess]){acctGate.hidden=false;showView('login')}else wwStartSession(sess)}
+</script>
+<script>
+(function(){
+ const body=document.body;
+ const menu=document.getElementById('mainMenu');
+ if(!menu)return;
+ const topSections=Array.from(body.children).filter(el=>el.tagName==='SECTION');
+ const pages=topSections.filter(el=>el!==menu && !el.classList.contains('hero') && el.id!=='castle');
+ pages.forEach(page=>{
+   page.classList.add('ww-feature-page');
+   page.setAttribute('aria-hidden','true');
+   const toolbar=document.createElement('div');
+   toolbar.className='ww-page-toolbar';
+   const label=document.createElement('strong');
+   label.textContent=(page.querySelector('h2')?.textContent || page.id || 'Hogwarts').trim();
+   const back=document.createElement('button');
+   back.className='btn alt';
+   back.type='button';
+   back.textContent='← Main Menu';
+   back.addEventListener('click',()=>showMenu());
+   toolbar.append(label,back);
+   page.insertBefore(toolbar,page.firstChild);
+ });
+ body.classList.add('ww-hub-mode');
+
+ function showMenu(){
+   pages.forEach(p=>{p.classList.remove('ww-active-page');p.setAttribute('aria-hidden','true')});
+   menu.style.display='block';
+   menu.scrollIntoView({behavior:'smooth',block:'start'});
+   history.replaceState(null,'',location.pathname+location.search);
+ }
+ function openPage(id){
+   const page=document.getElementById(id);
+   if(!page || !pages.includes(page))return false;
+   pages.forEach(p=>{p.classList.toggle('ww-active-page',p===page);p.setAttribute('aria-hidden',p===page?'false':'true')});
+   menu.style.display='none';
+   page.scrollIntoView({behavior:'smooth',block:'start'});
+   history.replaceState(null,'','#'+id);
+   return true;
+ }
+
+ // Main-menu cards and any feature shortcut now open one feature as a separate page.
+ document.addEventListener('click',function(e){
+   const a=e.target.closest('a[href^="#"]');
+   if(!a)return;
+   const id=a.getAttribute('href').slice(1);
+   if(id==='mainMenu'){e.preventDefault();showMenu();return}
+   if(openPage(id))e.preventDefault();
+ });
+
+ // Handle browser back/forward and direct feature URLs.
+ window.addEventListener('popstate',()=>{
+   const id=location.hash.slice(1);
+   if(id && openPage(id))return;
+   showMenu();
+ });
+ const initial=location.hash.slice(1);
+ if(!initial || !openPage(initial))showMenu();
+})();
+</script>
+
+</body></html>
